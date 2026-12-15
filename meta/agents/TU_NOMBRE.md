@@ -2,3 +2,8 @@
 Agent: TU_NOMBRE
 Started: 1797361273
 Role: human
+Sessions: 1
+Events: 1
+Events-Since-Checkpoint: 1
+Last-Session: stable
+Updated: 1797361805
