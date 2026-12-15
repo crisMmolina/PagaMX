@@ -12,3 +12,4 @@
 - 1797352808 | CLAIMED | alexis-omar-1 | claim; next: escribir `server/src/contract/types.ts` copiando las entidades de IDEA.md §6. | Harness: unknown | Model: unknown
 - 1797353126 | REVIEW | alexis-omar-1 | done; PR https://github.com/crisMmolina/PagaMX/pull/2; evidence: npm run typecheck exit 0; npx vitest run server/src/contract server/src/fakes server/src/db 9/9 passed; bash .uak/bin/smoke exit 0; red manual 3 fakes + estado failed on assertions before implementing · red at 4688e86: AssertionError: expected 'PENDIENTE' to be 'EXPIRADO' // Object.is equality; reviewer: - | Harness: unknown | Model: unknown
 - 1797353135 | REVIEW | alexis-omar-1 | checkpoint; next: Wait for review of SHA 54bee5c (PR #2) | Harness: unknown | Model: unknown
+- 1797354070 | REVIEW | crismmolina-2 | review; reject; SHA 54bee5cb4be2dbaa12aadd91ef6525e89ba18f52; reviewer crismmolina-2; cause failure-path-not-handled (checks green) | Harness: unknown | Model: unknown
