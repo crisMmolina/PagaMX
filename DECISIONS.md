@@ -21,3 +21,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797374548 | PMX-008 | Efectivo en --text-2 y CoDi en --accent sin spacer redundante | Why: Resuelve P1 de design-critic y cumple IDEA §4 pasos 5-6 y A7
 - 1797375244 | PMX-009 | e2e-live.sh corre checks completos contra LIVE_URL y smoke de produccion local cuando Live-URL aun es - | Why: Permite validar el empaquetado de produccion hoy y verificar la URL publica de Render en cuanto el humano despliegue
 - 1797375702 | PMX-014 | follow-up of PMX-006 by alexis-omar-3: PeyError conserva error.type y error.message de Pey | Why: same Paths, no scope change
+- 1797375712 | PMX-015 | follow-up of PMX-007 by alexis-omar-4: PMX-007 follow-up: pantalla Pagado real (monto del cobro, voz, Nuevo cobro) + nit es_adicional tras reintento | Why: same Paths, no scope change

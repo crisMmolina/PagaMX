@@ -37,3 +37,15 @@ Append-only; added to .uak/TASKS.md from main. Why: adding tasks never waits for
 - **Acceptance:**
   - PeyError conserva error.type y error.message de Pey
 - **Verify:** `npm run typecheck && npx vitest run server/src/features/cobros server/src/pey web/src/features/cobros`
+
+## PMX-015 · PMX-007 follow-up: pantalla Pagado real (monto del cobro, voz, Nuevo cobro) + nit es_adicional tras reintento (follow-up of PMX-007)
+
+- **Type:** follow-up
+- **Priority:** P1
+- **Depends on:** PMX-007
+- **Follow-up of:** PMX-007
+- **Paths:** server/src/features/webhooks/, web/src/features/confirmacion/, web/src/lib/voz.ts, web/src/lib/voz.test.ts
+- **Freeze-Allowed:** no
+- **Acceptance:**
+  - PMX-007 follow-up: pantalla Pagado real (monto del cobro, voz, Nuevo cobro) + nit es_adicional tras reintento
+- **Verify:** `npm run typecheck && npx vitest run server/src/features/webhooks web/src/lib/voz.test.ts web/src/features/confirmacion`
