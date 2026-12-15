@@ -18,3 +18,4 @@
 - 1797374544 | REVIEW | rafa-2 | done; PR https://github.com/crisMmolina/PagaMX/compare/main...feat/pmx-008?expand=1; evidence: npm run typecheck && npx vitest run server/src/features/ventas web/src/features/ventas exit 0 (7/7); npm test exit 0 (51/51); design-lint PASS; design-critic SHIP e36c0d3; smoke --affected exit 0 · no red: Retomada tras lease vencido; los 4 tests de PMX-008 ya existian en origin/feat/pmx-008 (727896a) · no red: Retomada tras lease vencido; los 4 tests de PMX-008 ya existian en origin/feat/pmx-008 (727896a); reviewer: - | Harness: antigravity | Model: gemini
 - 1797374548 | REVIEW | rafa-2 | checkpoint; next: Review y merge a main | Harness: antigravity | Model: gemini
 - 1797374647 | REVIEW | rafa-1 | review; approve; SHA e36c0d355f037bf59546c3b519e6fcf277350583; reviewer rafa-1 (checks unknown) | Harness: antigravity | Model: gemini
+- 1797374662 | REVIEW | rafa-2 | heartbeat; lease until 1797389062 | Harness: antigravity | Model: gemini
