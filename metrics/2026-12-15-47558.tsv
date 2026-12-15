@@ -10,6 +10,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1797304233	start	-	1	-	24000	-	claude-code
 1797304233	start	-	1	-	10000	-	claude-code
 1797315006	start	-	1	-	7000	-	claude-code
@@ -133,3 +134,24 @@
 1797353999	lint	-	0	-	2000	crismmolina-1	claude-code
 1797354015	board	-	0	-	1000	-	claude-code
 1797354007	status	PMX-004	0	-	4000	crismmolina-1	claude-code
+1797354015	hook-digest	-	0	-	1000	-	claude-code
+1797354022	status	PMX-002	0	-	1000	crismmolina-2	claude-code
+1797354024	status	PMX-002	0	-	0	-	claude-code
+1797354063	status	PMX-007	0	-	2000	crismmolina-2	claude-code
+1797354070	review	PMX-002	0	-	5000	crismmolina-2	claude-code
+1797354080	done	PMX-004	0	-	8000	crismmolina-1	claude-code
+1797354121	status	PMX-004	0	-	2000	crismmolina-2	claude-code
+1797354123	status	PMX-004	0	-	2000	-	claude-code
+1797354129	lint	-	0	-	2000	-	claude-code
+1797354167	review	PMX-004	0	-	5000	crismmolina-2	claude-code
+1797354190	hook-digest	-	0	-	2000	-	claude-code
+1797354225	lint	-	0	-	30000	crismmolina-1	claude-code
+1797354292	lint	-	0	-	22000	crismmolina-1	claude-code
+1797354546	done	PMX-004	0	-	8000	crismmolina-1	claude-code
+1797354565	hook-digest	-	0	-	2000	-	claude-code
+1797354866	status	PMX-004	0	-	3000	crismmolina-2	claude-code
+1797354876	lint	-	0	-	2000	-	claude-code
+1797354885	review	PMX-004	0	-	9000	crismmolina-2	claude-code
+1797354903	merge	PMX-004	3	-	8000	crismmolina-2	claude-code
+1797354944	merge	PMX-004	0	-	34000	crismmolina-1	claude-code
+1797355358	board	-	0	-	1000	-	claude-code
