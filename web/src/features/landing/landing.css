@@ -100,7 +100,7 @@
   color: var(--text);
   font-weight: 600;
   text-decoration: underline;
-  text-decoration-color: var(--border);
+  text-decoration-color: var(--text-2);
   text-underline-offset: 4px;
 }
 
@@ -172,17 +172,11 @@
   height: auto;
 }
 
-.stage__screen--qr {
-  top: 0;
-  left: 0;
-  width: 62%;
-}
-
 .stage__screen--pago {
   right: 0;
   bottom: 16px;
-  width: 66%;
-  animation: pago-in 500ms ease-out 700ms both;
+  width: 350px;
+  max-width: 100%;
 }
 
 .stage__screen--pago figcaption {
@@ -193,24 +187,9 @@
   font-weight: 600;
 }
 
-@keyframes pago-in {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .stage__dot {
     display: none;
-  }
-
-  .stage__screen--pago {
-    animation: none;
   }
 }
 
@@ -336,11 +315,11 @@
 .paso--scan .paso__media {
   display: grid;
   place-items: center;
-  padding: var(--sp-24);
+  padding: var(--sp-16);
 }
 
 .paso--scan .paso__media img {
-  width: 180px;
+  width: 200px;
   height: auto;
   image-rendering: pixelated;
 }
@@ -387,8 +366,8 @@
   margin: 0;
   padding: var(--sp-32);
   background: var(--bg);
-  border-left: 4px solid var(--accent);
-  border-radius: 0 var(--r-md) var(--r-md) 0;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
 }
 
 .proof__quote p {
@@ -619,8 +598,7 @@
     aspect-ratio: auto;
   }
 
-  .stage__map,
-  .stage__screen--qr {
+  .stage__map {
     display: none;
   }
 
@@ -628,7 +606,6 @@
     position: relative;
     inset: auto;
     width: 100%;
-    animation: none;
   }
 
   .pain__number,

@@ -80,24 +80,17 @@ export default function Landing() {
               <div className="stage">
                 <svg className="stage__map" viewBox="0 0 620 560" aria-hidden="true">
                   <path className="stage__street" d="M -20 140 H 640 M -20 420 H 640 M 130 -20 V 580 M 470 -20 V 580" />
-                  <circle className="stage__node" cx="330" cy="216" r="5" />
-                  <path className="stage__route" d="M 330 216 V 250 Q 330 266 346 266 H 414 Q 430 266 430 282 V 301" />
-                  <circle className="stage__node" cx="430" cy="301" r="5" />
-                  <text className="stage__label" x="350" y="258">pago CoDi</text>
-                  <circle className="stage__dot" cx="330" cy="216" r="7">
-                    <animateMotion dur="1.2s" begin="0.2s" fill="freeze" path="M 0 0 V 34 Q 0 50 16 50 H 68 Q 84 50 84 66 V 85" />
+                  <circle className="stage__node" cx="90" cy="440" r="6" />
+                  <path className="stage__route" d="M 90 440 V 330 H 270" />
+                  <text className="stage__label" x="90" y="478" textAnchor="middle">Tu puesto</text>
+                  <text className="stage__label" x="110" y="316">pago CoDi</text>
+                  <circle className="stage__dot" cx="90" cy="440" r="7">
+                    <animateMotion dur="1.2s" begin="0.2s" fill="freeze" path="M 0 0 V -110 H 180" />
                   </circle>
                 </svg>
 
-                <figure className="stage__screen stage__screen--qr">
-                  <img src="/design-lock/screens/cobro-qr-1280.png" alt="Pantalla de cobro de PagaMX con el monto, el QR de CoDi y la ruta del tianguis." />
-                </figure>
-
                 <figure className="stage__screen stage__screen--pago">
-                  <picture>
-                    <source media="(max-width: 700px)" srcSet="/landing/pago-390.png" />
-                    <img src="/landing/pago-wow-1280.png" alt="Pantalla «¡Pago recibido!»: $85.00, chip Pagado y la frase «Has recibido un pago de 85 pesos. La operación fue exitosa»." />
-                  </picture>
+                  <img src="/landing/pago-390.png" alt="Pantalla «¡Pago recibido!»: $85.00, chip Pagado y la frase «Has recibido un pago de 85 pesos. La operación fue exitosa»." />
                   <figcaption>Confirmado por el webhook firmado de pey</figcaption>
                 </figure>
               </div>
@@ -109,7 +102,7 @@ export default function Landing() {
           <div className="pain__inner">
             <p className="pain__number">85.2 <span>%</span></p>
             <div>
-              <h2 id="pain-title">de las personas adultas en México paga en efectivo sus compras de hasta $500.</h2>
+              <h2 id="pain-title">de la población adulta en México usa principalmente efectivo en sus compras de hasta $500.</h2>
               <p className="pain__source">
                 Fuente: ENIF 2024, INEGI.{' '}
                 <a href="https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/enif/ENIF2024_CP.pdf" target="_blank" rel="noreferrer">
