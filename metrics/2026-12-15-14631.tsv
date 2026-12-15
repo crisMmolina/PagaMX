@@ -7,6 +7,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1797352612	hook-digest	-	0	-	1000	-	claude-code
 1797352733	next	-	0	-	3000	-	claude-code
 1797352736	status	-	0	-	0	-	claude-code
@@ -122,3 +123,15 @@
 1797362425	status	PMX-006	0	-	7000	-	claude-code
 1797362439	inbox	-	0	-	5000	alexis-omar-1	claude-code
 1797362453	status	-	0	-	0	-	claude-code
+1797362463	review	PMX-007	0	-	5000	alexis-omar-2	claude-code
+1797362468	status	PMX-007	0	-	1000	-	claude-code
+1797362458	hook-digest	-	0	-	11000	-	claude-code
+1797362688	review	PMX-007	0	-	8000	alexis-omar-2	claude-code
+1797362698	review	PMX-006	0	-	4000	alexis-omar-2	claude-code
+1797362702	status	PMX-006	0	-	2000	-	claude-code
+1797362718	status	-	0	-	0	-	claude-code
+1797362733	review	PMX-005	0	-	4000	alexis-omar-2	claude-code
+1797362737	status	PMX-005	0	-	1000	-	claude-code
+1797362830	msg	-	0	-	1000	alexis-omar-1	claude-code
+1797362835	msg	-	0	-	13000	alexis-omar-1	claude-code
+1797362866	review	PMX-005	0	-	6000	alexis-omar-2	claude-code
