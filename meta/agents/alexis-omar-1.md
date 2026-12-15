@@ -1,11 +1,11 @@
 # alexis-omar-1
 Agent: alexis-omar-1
 Started: 1797352808
-Events: 2
-Events-Since-Checkpoint: 2
-Checkpoints: 0
+Events: 3
+Events-Since-Checkpoint: 0
+Checkpoints: 1
 Sessions: 1
-Last-Checkpoint: 0
+Last-Checkpoint: 1797353135
 Human: Alexis-Omar
 Last-Session: alexis-omar-1-1797352808
-Updated: 1797353126
+Updated: 1797353135
