@@ -1,3 +1,4 @@
+/// <reference types="vite/client" />
 import { BrowserRouter, Route, Routes, Navigate } from 'react-router-dom';
 import './index.css';
 import { AppShell } from './lib/ui';
