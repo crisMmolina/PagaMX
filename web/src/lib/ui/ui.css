@@ -1,0 +1,60 @@
+/* UI kit: web/DESIGN.md · Space, Radius, Color and Type are the tokens in web/src/index.css. */
+
+/* Button: sm 40 px (texto secundario, nunca solo), md 52 px (primario). */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: var(--hit); padding: 0 var(--sp-24);
+  border: 2px solid transparent; border-radius: var(--r-md);
+  font: 600 var(--fs-16)/1 var(--font-body); text-decoration: none; cursor: pointer;
+}
+.btn--md { min-height: var(--hit-primary); font-size: var(--fs-20); }
+.btn--sm { min-height: 40px; font-size: var(--fs-14); padding: 0 var(--sp-16); }
+.btn--primary { background: var(--accent); color: var(--accent-ink); }
+.btn--primary:hover { background: var(--accent-press); }
+.btn--secondary { background: var(--surface); color: var(--text); border-color: var(--border); }
+.btn:disabled { background: var(--disabled); color: var(--text-2); border-color: transparent; cursor: not-allowed; }
+
+.surface { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-md); box-shadow: var(--shadow-1); padding: var(--sp-24); }
+
+/* Status chip: one per state, text in its own ink (≥ 4.5:1). */
+.chip { display: inline-flex; align-items: center; min-height: 32px; padding: 0 var(--sp-12); border-radius: 999px; font: 600 var(--fs-14)/1 var(--font-body); background: var(--surface); border: 1px solid var(--border); }
+.chip--pendiente { color: var(--warn-ink); border-color: var(--warn); }
+.chip--pagado { color: var(--ok-ink); border-color: var(--ok); }
+.chip--rechazado { color: var(--bad-ink); border-color: var(--bad); }
+.chip--expirado { color: var(--expired); border-color: var(--expired); }
+
+/* Amount card: the monto is the biggest thing on the screen. */
+.amount { text-align: center; }
+.amount__label { color: var(--text-2); font-size: var(--fs-16); }
+.amount__value { font-family: var(--font-display); font-size: var(--fs-56); font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1; margin-top: var(--sp-8); }
+
+/* Numeric keypad: 3 columns, every key 64 px tall, ≥ 48 px target. */
+.keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-12); }
+.keypad button {
+  min-height: 64px; border-radius: var(--r-md); border: 1px solid var(--border); background: var(--surface);
+  color: var(--text); font: 700 var(--fs-28)/1 var(--font-display); cursor: pointer;
+}
+.keypad button:active { background: var(--bg); }
+.keypad button[data-key="del"] { font-family: var(--font-body); font-size: var(--fs-20); }
+
+/* Shell */
+.app-shell { min-height: 100vh; display: flex; flex-direction: column; }
+.nav-bar.nav-bar--bottom { display: none; }
+.nav-bar { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-16); padding: var(--sp-16) var(--sp-24); border-bottom: 1px solid var(--border); background: var(--surface); }
+.nav-bar__brand { font: 700 var(--fs-20)/1 var(--font-display); color: var(--text); text-decoration: none; }
+.nav-bar__views { display: flex; gap: 0; border: 1px solid var(--border); border-radius: 999px; padding: 4px; }
+.nav-bar__views a { min-height: 40px; display: inline-flex; align-items: center; padding: 0 var(--sp-16); border-radius: 999px; color: var(--text-2); text-decoration: none; font-weight: 600; }
+.nav-bar__views a[aria-current="page"] { background: var(--accent); color: var(--accent-ink); }
+.app-shell__main { flex: 1; width: min(var(--content), calc(100% - 48px)); margin: 0 auto; padding: var(--sp-32) 0 var(--sp-64); }
+.page-header { margin-bottom: var(--sp-24); }
+.page-header h1 { font-size: var(--fs-40); }
+.page-layout { display: grid; gap: var(--sp-24); }
+
+@media (max-width: 480px) {
+  .nav-bar { position: sticky; top: 0; z-index: 10; }
+  .nav-bar__views { display: none; }
+  .app-shell__main { width: calc(100% - 40px); padding-bottom: 96px; }
+  .keypad button { min-height: 64px; }
+  .nav-bar.nav-bar--bottom { position: fixed; top: auto; bottom: 0; left: 0; right: 0; height: auto; align-self: auto; display: flex; justify-content: space-around; border-top: 1px solid var(--border); border-bottom: 0; padding: var(--sp-8) 0; }
+  .nav-bar--bottom a { min-height: var(--hit); display: inline-flex; align-items: center; padding: 0 var(--sp-12); color: var(--text); text-decoration: none; font-weight: 600; }
+}

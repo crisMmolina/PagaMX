@@ -1,0 +1,68 @@
+@import url('https://fonts.googleapis.com/css2?family=Urbanist:wght@700&family=Nunito+Sans:wght@400;600&display=swap');
+
+/* Tokens: web/DESIGN.md is the source. Change a value here only with a uak decision. */
+:root {
+  --bg: #F4F8F6;
+  --surface: #FFFFFF;
+  --border: #D8E5DE;
+  --text: #252E29;
+  --text-2: #536760;
+  --accent: #087B58;
+  --accent-ink: #FFFFFF;
+  --accent-press: #06573F;
+  --ok: #087B58;
+  --ok-ink: #06573F;
+  --warn: #946716;
+  --warn-ink: #6B4A0F;
+  --bad: #B0443C;
+  --bad-ink: #8A2F28;
+  --expired: #536760;
+  --disabled: #D8E5DE;
+
+  --font-display: 'Urbanist', system-ui, sans-serif;
+  --font-body: 'Nunito Sans', system-ui, sans-serif;
+
+  --fs-14: 14px;
+  --fs-16: 16px;
+  --fs-20: 20px;
+  --fs-28: 28px;
+  --fs-40: 40px;
+  --fs-56: 56px;
+
+  --sp-4: 4px;
+  --sp-8: 8px;
+  --sp-12: 12px;
+  --sp-16: 16px;
+  --sp-24: 24px;
+  --sp-32: 32px;
+  --sp-48: 48px;
+  --sp-64: 64px;
+
+  --r-sm: 8px;
+  --r-md: 16px;
+  --r-lg: 24px;
+  --shadow-1: 0 1px 2px rgb(37 46 41 / 0.08);
+  --hit: 48px;
+  --hit-primary: 52px;
+  --content: 1200px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: var(--fs-16);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.1; margin: 0; }
+
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
