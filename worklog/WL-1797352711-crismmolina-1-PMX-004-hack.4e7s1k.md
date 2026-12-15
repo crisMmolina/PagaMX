@@ -10,3 +10,4 @@
 
 ## History
 - 1797352711 | CLAIMED | crismmolina-1 | claim; next: `/uak-design-lock` con el color de marca `#087B58` y los tokens de IDEA.md §0 como punto de partida. | Harness: unknown | Model: unknown
+- 1797353975 | CLAIMED | crismmolina-1 | pending decision PMX-004-1797353975; option: Direction R1 v1 Tianguis en mapa; Why: cris picked v1 first (v5 second) by looking at the R1 captures; picks in .uak/design/rounds/R1/picks.json at 16:51Z | Harness: unknown | Model: unknown
