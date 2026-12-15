@@ -5,17 +5,20 @@ An owner is not a prerequisite for everyone: consumers work on published contrac
 
 | Pattern | Owner task |
 |---|---|
-| pyproject.toml | HACK-001 |
-| uv.lock | HACK-001 |
-| package.json | HACK-001 |
-| package-lock.json | HACK-001 |
-| web/package.json | HACK-001 |
-| web/package-lock.json | HACK-001 |
-| app/main.py | HACK-001 |
-| web/src/App.tsx | HACK-001 |
-| app/schemas/ | HACK-002 |
-| web/DESIGN.md | HACK-002 |
-| .github/workflows/ | HACK-001 |
-| .uak/PROJECT.md | HACK-001 |
-
-Delete rows for technologies you don't use. `/uak-plan` creates HACK-001 (setup) and HACK-002 (contract).
+| package.json | PMX-001 |
+| package-lock.json | PMX-001 |
+| server/package.json | PMX-001 |
+| web/package.json | PMX-001 |
+| server/src/app.ts | PMX-001 |
+| web/src/main.tsx | PMX-001 |
+| Dockerfile | PMX-001 |
+| render.yaml | PMX-001 |
+| .github/workflows/ | PMX-001 |
+| .env.example | PMX-001 |
+| server/src/contract/ | PMX-002 |
+| server/src/db/ | PMX-002 |
+| server/src/fakes/ | PMX-002 |
+| web/DESIGN.md | PMX-004 |
+| web/src/App.tsx | PMX-004 |
+| web/src/lib/ui/ | PMX-004 |
+| web/src/index.css | PMX-004 |
