@@ -10,6 +10,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1797352612	hook-digest	-	0	-	1000	-	claude-code
 1797352733	next	-	0	-	3000	-	claude-code
 1797352736	status	-	0	-	0	-	claude-code
@@ -208,3 +209,49 @@
 1797372120	msg	-	0	-	3000	alexis-omar-1	claude-code
 1797372188	status	PMX-008	0	-	2000	alexis-omar-1	claude-code
 1797372211	review	PMX-013	0	-	5000	alexis-omar-2	claude-code
+1797375357	inbox	-	0	-	1000	alexis-omar-2	claude-code
+1797375358	next	-	0	-	3000	-	claude-code
+1797375362	status	-	0	-	2000	-	claude-code
+1797376038
+1797375365	status	PMX-008	1	-	0	alexis-omar-1	claude-code
+1797375360	inbox	-	0	-	6000	alexis-omar-3	claude-code
+1797375365	inbox	-	0	-	1000	alexis-omar-1	claude-code
+1797375367	msg	-	0	-	4000	alexis-omar-2	claude-code
+1797375374	status	PMX-013	0	-	1000	alexis-omar-4	claude-code
+1797375372	review	PMX-008	3	conflict	3000	alexis-omar-1	claude-code
+1797375371	inbox	-	0	-	5000	alexis-omar-2	claude-code
+1797376038
+1797375376	status	PMX-013	1	-	0	-	claude-code
+1797375375	inbox	-	0	-	2000	alexis-omar-4	claude-code
+1797375377	inbox	-	0	-	14000	alexis-omar-3	claude-code
+1797375387	msg	-	0	-	13000	alexis-omar-1	claude-code
+1797375394	msg	-	0	-	17000	alexis-omar-4	claude-code
+1797375398	inbox	-	0	-	6000	alexis-omar-4	claude-code
+1797375391	inbox	-	0	-	19000	alexis-omar-1	claude-code
+1797375690	next	-	0	-	2000	-	claude-code
+1797375697	status	PMX-008	0	-	2000	-	claude-code
+1797375702	status	PMX-008	0	-	2000	-	claude-code
+1797375702	followup	PMX-006	0	-	3000	alexis-omar-3	claude-code
+1797375709	claim	PMX-014	0	-	3000	alexis-omar-3	claude-code
+1797375713	inbox	-	0	-	1000	alexis-omar-3	claude-code
+1797376038
+1797375714	status	PMX-014	1	-	0	-	claude-code
+1797375712	followup	PMX-007	0	-	3000	alexis-omar-4	claude-code
+1797375719	status	PMX-014	0	-	0	alexis-omar-3	claude-code
+1797376038	red	PMX-014	0	-	1000	alexis-omar-3	claude-code
+1797375720	claim	PMX-015	0	-	3000	alexis-omar-4	claude-code
+1797375723	status	PMX-014	0	-	1000	alexis-omar-3	claude-code
+1797376038	red	PMX-014	2	-	1000	alexis-omar-3	claude-code
+1797376038	red	PMX-014	0	-	1000	alexis-omar-3	claude-code
+1797375724	inbox	-	0	-	12000	alexis-omar-4	claude-code
+1797375737	status	PMX-015	0	-	1000	alexis-omar-4	claude-code
+1797375743	done	PMX-014	0	-	6000	alexis-omar-3	claude-code
+1797375748	status	PMX-015	0	-	3000	alexis-omar-4	claude-code
+1797376038	red	PMX-015	2	-	3000	alexis-omar-4	claude-code
+1797376038	red	PMX-015	0	-	1000	alexis-omar-4	claude-code
+1797375789	done	PMX-015	3	tests-weakened	14000	alexis-omar-4	claude-code
+1797375811	done	PMX-015	0	-	10000	alexis-omar-4	claude-code
+1797375832	done	PMX-015	0	-	7000	alexis-omar-4	claude-code
+1797375863	status	PMX-015	0	-	4000	alexis-omar-4	claude-code
+1797375866	inbox	-	0	-	1000	alexis-omar-4	claude-code
+1797376019	wait	PMX-014	0	-	276000	alexis-omar-3	claude-code
