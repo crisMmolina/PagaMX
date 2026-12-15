@@ -1,16 +1,16 @@
 # STATE
 
 Phase: execution
-Updated: 1797351882
+Updated: 1797351896
 AVAILABLE: PMX-002 PMX-004 PMX-005 PMX-006 PMX-007 PMX-008 PMX-009 PMX-010 PMX-011 
-CLAIMED: PMX-001 
+CLAIMED: -
 BLOCKED: PMX-003 
-REVIEW: -
+REVIEW: PMX-001 
 INTEGRATED: -
 CANCELLED: -
 
 Claims (first 24; status --task ID shows detail):
-PMX-001 | CLAIMED | crismmolina-1 | until 1797354582
+PMX-001 | REVIEW | crismmolina-1 | until 1797366296
 PMX-003 | BLOCKED | crismmolina-2 | until 1797318889 (EXPIRED: release --expired --read-summary TOKEN)
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
