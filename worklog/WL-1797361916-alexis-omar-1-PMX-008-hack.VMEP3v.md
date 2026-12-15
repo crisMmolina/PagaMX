@@ -10,3 +10,4 @@
 
 ## History
 - 1797361916 | CLAIMED | alexis-omar-1 | claim; next: test `registers_cash_sale` contra `FakeRepo`. | Harness: unknown | Model: unknown
+- 1797364629 | AVAILABLE | cris-1 | release; claim released by cris-1; reason: -; summary kept | Harness: opencode | Model: deepseek-v4.1-flash-free
