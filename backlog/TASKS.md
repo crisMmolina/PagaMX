@@ -13,3 +13,15 @@ Append-only; added to .uak/TASKS.md from main. Why: adding tasks never waits for
 - **Acceptance:**
   - Componer cobros, webhooks y ventas en server/src/app.ts (repo Pg + sesión)
 - **Verify:** `npm ci && npm run typecheck && npx vitest run server/src/health.test.ts && npm run build`
+
+## PMX-013 · PMX-007 follow-up: redelivery tras fallo parcial completa la venta (review #54) (follow-up of PMX-007)
+
+- **Type:** follow-up
+- **Priority:** P1
+- **Depends on:** PMX-007
+- **Follow-up of:** PMX-007
+- **Paths:** server/src/features/webhooks/, web/src/features/confirmacion/, web/src/lib/voz.ts, web/src/lib/voz.test.ts
+- **Freeze-Allowed:** no
+- **Acceptance:**
+  - PMX-007 follow-up: redelivery tras fallo parcial completa la venta (review #54)
+- **Verify:** `npm run typecheck && npx vitest run server/src/features/webhooks web/src/lib/voz.test.ts web/src/features/confirmacion`
