@@ -1,0 +1,12 @@
+{
+  "name": "pmx-pey-spike",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "crear-qr": "node --env-file-if-exists=../../.env crear-qr.ts",
+    "verificar-webhook": "node --env-file-if-exists=../../.env verificar-webhook.ts"
+  },
+  "dependencies": {
+    "standardwebhooks": "^1.0.0"
+  }
+}
