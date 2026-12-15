@@ -8,6 +8,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1797352612	hook-digest	-	0	-	1000	-	claude-code
 1797352733	next	-	0	-	3000	-	claude-code
 1797352736	status	-	0	-	0	-	claude-code
@@ -135,3 +136,37 @@
 1797362830	msg	-	0	-	1000	alexis-omar-1	claude-code
 1797362835	msg	-	0	-	13000	alexis-omar-1	claude-code
 1797362866	review	PMX-005	0	-	6000	alexis-omar-2	claude-code
+1797363834	status	PMX-005	0	-	3000	-	claude-code
+1797363836	status	PMX-008	0	-	9000	-	claude-code
+1797363854	msg	-	0	-	5000	alexis-omar-1	claude-code
+1797363998	next	-	0	-	3000	-	claude-code
+1797364001	status	-	0	-	0	-	claude-code
+1797371884
+1797364004	status	PMX-005	1	-	1000	-	claude-code
+1797371884
+1797364005	status	PMX-006	1	-	0	-	claude-code
+1797371884
+1797364005	status	PMX-007	1	-	0	-	claude-code
+1797371884
+1797364005	status	PMX-008	1	-	1000	-	claude-code
+1797371884
+1797364006	status	PMX-009	1	-	0	-	claude-code
+1797371884
+1797364007	status	PMX-011	1	-	1000	-	claude-code
+1797364005	wait	PMX-006	0	-	3000	alexis-omar-3	claude-code
+1797371884
+1797364009	status	PMX-007	1	-	0	alexis-omar-4	claude-code
+1797364016	inbox	-	0	-	2000	alexis-omar-4	claude-code
+1797364021	msg	-	0	-	3000	alexis-omar-4	claude-code
+1797364024	inbox	-	0	-	6000	alexis-omar-4	claude-code
+1797364038	wait	PMX-008	4	-	540000	alexis-omar-1	claude-code
+1797364401	inbox	-	0	-	2000	alexis-omar-1	claude-code
+1797364407	msg	-	0	-	4000	alexis-omar-1	claude-code
+1797364411	msg	-	0	-	4000	alexis-omar-1	claude-code
+1797364415	inbox	-	0	-	6000	alexis-omar-1	claude-code
+1797364594	status	PMX-006	0	-	2000	alexis-omar-3	claude-code
+1797364949	hook-digest	-	0	-	1000	-	claude-code
+1797364959	msg	-	0	-	4000	alexis-omar-2	claude-code
+1797364963	wait	PMX-008	4	-	541000	alexis-omar-1	claude-code
+1797365151	wait	PMX-008	4	-	540000	alexis-omar-1	claude-code
+1797365690	inbox	-	0	-	7000	alexis-omar-1	claude-code
