@@ -6,7 +6,7 @@
 - Why: Parallel work without touching the main checkout
 - Failing: No validation run yet
 - Commands: `npm ci && npm run typecheck && npx vitest run server/src/health.test.ts && npm run build`
-- Next: Another agent reviews https://github.com/crisMmolina/PagaMX/pull/1; run .uak/bin/smoke
+- Next: Humano: Shared resource/CI needs a human: .github/workflows/ci.yml
 
 ## History
 - 1797316085 | CLAIMED | crismmolina-1 | claim; next: `npm init -y` con `workspaces: ["server","web"]`, luego `npm create vite@latest web -- --template react-ts` y ajustar. | Harness: unknown | Model: unknown
@@ -15,3 +15,4 @@
 - 1797351882 | CLAIMED | crismmolina-1 | heartbeat; lease until 1797354582 | Harness: unknown | Model: unknown
 - 1797351896 | REVIEW | crismmolina-1 | done; PR https://github.com/crisMmolina/PagaMX/pull/1; evidence: re-ship at e3297ec, code unchanged: bash .uak/bin/q "npm ci && npm run typecheck && npx vitest run server/src/health.test.ts && npm run build" => OK exit=0 (tsc clean, vite build ok); bash .uak/bin/smoke => exit 0, PRODUCT_PASS (server started, /api/health ok). Scope fix: web/src/App.tsx now in PMX-001 Paths (amended by PagaMX repo initialization session). · red at d2706b4: exit 2 (no assertion line recognized: the reviewer reads the log); reviewer: - | Harness: unknown | Model: unknown
 - 1797351936 | REVIEW | crismmolina-2 | review; approve; SHA e3297ecfb7ea1e52bfa032b0b8f604e911b3411a; reviewer crismmolina-2 (checks red) | Harness: unknown | Model: unknown
+- 1797352291 | REVIEW | crismmolina-2 | merge rechazado; Shared resource/CI needs a human: .github/workflows/ci.yml | Harness: claude-code | Model: unknown
