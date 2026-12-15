@@ -5,7 +5,7 @@ import { seedDemo, DEMO_TELEFONO } from './seed-demo.js';
 describe('seed demo (IDEA §6 demo_data)', () => {
   it('seed_demo_day_is_32_sales_2450_pesos_60_40_and_marked_demo_data', async () => {
     const repo = new FakeRepo();
-    const { comercioId, creado } = await seedDemo(repo, '2026-12-14');
+    const { comercioId, creado } = await seedDemo(repo, { fecha: '2026-12-14', pinHash: 'hash-test' });
     expect(creado).toBe(true);
     const r = await repo.resumenDia(comercioId, '2026-12-14');
     expect(r.num_ventas).toBe(32);
@@ -21,9 +21,18 @@ describe('seed demo (IDEA §6 demo_data)', () => {
 
   it('seed_demo_is_idempotent', async () => {
     const repo = new FakeRepo();
-    await seedDemo(repo, '2026-12-14');
-    const again = await seedDemo(repo, '2026-12-14');
+    const opts = { fecha: '2026-12-14', pinHash: 'hash-test' };
+    await seedDemo(repo, opts);
+    const again = await seedDemo(repo, opts);
     expect(again.creado).toBe(false);
-    expect(await repo.getComercioPorTelefono(DEMO_TELEFONO)).not.toBeNull();
+    expect((await repo.listVentas((await repo.getComercioPorTelefono(DEMO_TELEFONO))!.id, '2026-12-14')).length).toBe(32);
+  });
+
+  it('seed_demo_reuses_comercio_and_seeds_a_new_day', async () => {
+    const repo = new FakeRepo();
+    const a = await seedDemo(repo, { fecha: '2026-12-14', pinHash: 'hash-test' });
+    const b = await seedDemo(repo, { fecha: '2026-12-15', pinHash: 'hash-test' });
+    expect(b.creado).toBe(true);
+    expect(b.comercioId).toBe(a.comercioId);
   });
 });

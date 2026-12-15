@@ -109,7 +109,7 @@ export const LoginBody = z.object({
 export const CrearCobroBody = z.object({
   monto_centavos: montoCentavos,
   concepto: z.string().min(1).max(40),
-  expiration_s: z.number().int().min(EXPIRACION_MIN_S).default(EXPIRACION_DEFAULT_S).optional(),
+  expiration_s: z.number().int().min(EXPIRACION_MIN_S).default(EXPIRACION_DEFAULT_S),
 });
 export const VentaEfectivoBody = z.object({
   monto_centavos: montoCentavos,
@@ -117,4 +117,55 @@ export const VentaEfectivoBody = z.object({
 });
 export const ResumenDiaQuery = z.object({
   dia: z.string().regex(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/).optional(),
+});
+
+// ---- Respuestas de IDEA §4 (lo que sale por la API; sin pin_hash ni campos internos) ----
+const fecha = z.date();
+const idUuid = z.uuid();
+
+export const ComercioRespuesta = z.object({
+  id: idUuid,
+  nombre_negocio: z.string(),
+  nombre_contacto: z.string(),
+  telefono: z.string(),
+  giro: z.string().nullable(),
+  modo_asistido: z.boolean(),
+  pey_bank_account_id: z.string().nullable(),
+  creado_en: fecha,
+});
+export const CobroRespuesta = z.object({
+  id: idUuid,
+  monto_centavos: montoCentavos,
+  concepto: z.string(),
+  num_ref: z.string(),
+  qr_string: z.string().nullable(),
+  expira_en: fecha,
+  estado: z.enum(ESTADOS_COBRO), // efectivo: estadoEfectivo(cobro, ahora)
+  pagado_en: fecha.nullable(),
+  creado_en: fecha,
+});
+export const VentaRespuesta = z.object({
+  id: idUuid,
+  metodo: z.enum(METODOS_VENTA),
+  monto_centavos: montoCentavos,
+  cobro_id: idUuid.nullable(),
+  registrada_en: fecha,
+  origen: z.enum(ORIGENES_VENTA),
+});
+export const ResumenDiaRespuesta = z.object({
+  fecha: z.string(),
+  total: z.number().int().nonnegative(),
+  efectivo: z.number().int().nonnegative(),
+  codi: z.number().int().nonnegative(),
+  pct_efectivo: z.number(),
+  pct_codi: z.number(),
+  num_ventas: z.number().int().nonnegative(),
+  num_digitales: z.number().int().nonnegative(),
+});
+/** GET /api/ventas?dia=: resumen + historial con el estado de cada cobro. */
+export const VentasDiaRespuesta = z.object({
+  resumen: ResumenDiaRespuesta,
+  historial: z.array(
+    VentaRespuesta.extend({ cobro_estado: z.enum(ESTADOS_COBRO).nullable() }),
+  ),
 });

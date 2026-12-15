@@ -71,7 +71,12 @@ export class PgRepo implements Repo {
     return this.many(`SELECT * FROM cobros WHERE comercio_id = $1 ORDER BY creado_en DESC`, [comercioId], aCobro);
   }
   actualizarCobro(id: string, cambios: Parameters<Repo['actualizarCobro']>[1]): Promise<Cobro> {
-    const campos = Object.entries(cambios).filter(([, v]) => v !== undefined);
+    const COLUMNAS_ACTUALIZABLES = ['estado', 'pagado_en', 'pey_qr_id', 'qr_string'] as const;
+    const campos = Object.entries(cambios).filter(([k, v]) =>
+      v !== undefined && (COLUMNAS_ACTUALIZABLES as readonly string[]).includes(k));
+    if (campos.length !== Object.keys(cambios).filter((k) => cambios[k as keyof typeof cambios] !== undefined).length) {
+      throw new Error('actualizarCobro: columna no permitida');
+    }
     if (campos.length === 0) throw new Error('actualizarCobro: sin cambios');
     const sets = campos.map(([k], i) => `${k} = $${i + 2}`).join(', ');
     return run(() => this.one(

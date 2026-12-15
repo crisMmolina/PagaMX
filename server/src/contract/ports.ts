@@ -6,7 +6,7 @@ import type {
 } from './types.js';
 
 export interface PeyQrCreateInput {
-  amount: number; // CENTAVOS en nuestro dominio; el adaptador envía amount/100 (MXN) a Pey
+  amount_centavos: number; // dominio: centavos. El adaptador envía amount = amount_centavos/100 (MXN) a Pey
   concept: string; // <= 40 caracteres
   numRef: string; // ^[0-9]{1,7}$
   expiration: number; // segundos; >= 360 cuando se usa; default 600
@@ -21,7 +21,7 @@ export interface PeyQrCreated {
 export interface PeyTransaction {
   id: string; // ULID
   status: 'PENDING' | 'PAID';
-  amount: number; // centavos
+  amount_centavos: number; // dominio: centavos (Pey manda `amount` en MXN)
   datePaid: Date | null;
 }
 
