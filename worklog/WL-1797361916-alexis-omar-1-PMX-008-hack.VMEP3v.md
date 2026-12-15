@@ -1,0 +1,12 @@
+# worklog/WL-1797361916-alexis-omar-1-PMX-008-hack.VMEP3v.md · PMX-008
+
+## Live summary
+- Done: Claim created; implementation pending
+- Decision: Own branch and worktree
+- Why: Parallel work without touching the main checkout
+- Failing: No validation run yet
+- Commands: `npm run typecheck && npx vitest run server/src/features/ventas web/src/features/ventas`
+- Next: test `registers_cash_sale` contra `FakeRepo`.
+
+## History
+- 1797361916 | CLAIMED | alexis-omar-1 | claim; next: test `registers_cash_sale` contra `FakeRepo`. | Harness: unknown | Model: unknown
