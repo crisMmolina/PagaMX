@@ -12,9 +12,9 @@ const CLIENT_C = '33333333-3333-4333-8333-333333333333';
 function appCon(repo: FakeRepo, ahora: Date) {
   const app = express();
   app.use(express.json());
-  // Sesión simulada: en producción lo pone el middleware de auth (PMX-005).
+  // Sesión simulada con la forma de PMX-005 (requiereSesion): res.locals.comercio.id.
   const requireComercio: express.RequestHandler = (_req, res, next) => {
-    res.locals.comercioId = COMERCIO;
+    res.locals.comercio = { id: COMERCIO };
     next();
   };
   app.use('/api/ventas', createVentasRouter({ repo, ahora: () => ahora, requireComercio }));

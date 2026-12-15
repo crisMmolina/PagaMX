@@ -1,5 +1,5 @@
 // /api/ventas: venta en efectivo (idempotente por client_uuid) y resumen del día (America/Mexico_City).
-import { Router, type RequestHandler } from 'express';
+import { Router, type RequestHandler, type Response } from 'express';
 import type { Repo } from '../../contract/ports.js';
 import { DuplicateKeyError } from '../../contract/errors.js';
 import { VentaEfectivoBody } from '../../contract/types.js';
@@ -11,11 +11,15 @@ export interface VentasDeps {
   repo: Repo;
   /** Reloj inyectable; por defecto la hora real. */
   ahora?: () => Date;
-  /** Pone res.locals.comercioId desde la sesión (lo provee el middleware de auth, PMX-005). */
+  /** Pone res.locals.comercio = { id, ... } desde la sesión (requiereSesion de PMX-005). */
   requireComercio: RequestHandler;
 }
 
 const FECHA = /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/;
+
+function comercioDeSesion(res: Response): string {
+  return (res.locals.comercio as { id: string }).id;
+}
 
 function ventaJson(v: Venta) {
   return {
@@ -40,7 +44,7 @@ export function createVentasRouter(deps: VentasDeps): Router {
       res.status(400).json({ error: 'invalid_body' });
       return;
     }
-    const comercioId = res.locals.comercioId as string;
+    const comercioId = comercioDeSesion(res);
     try {
       const venta = await repo.insertVenta({
         comercio_id: comercioId,
@@ -72,7 +76,7 @@ export function createVentasRouter(deps: VentasDeps): Router {
       return;
     }
     try {
-      const comercioId = res.locals.comercioId as string;
+      const comercioId = comercioDeSesion(res);
       const resumen = await repo.resumenDia(comercioId, fecha);
       const ventas = await repo.listVentas(comercioId, fecha);
       const cobroIds = [...new Set(ventas.map((v) => v.cobro_id).filter((id): id is string => id !== null))];
