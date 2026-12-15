@@ -46,7 +46,8 @@ export async function procesarPeyWebhook(deps: WebhookDeps, input: WebhookInput)
   const evento = parsed.data;
   const webhookId = headers['webhook-id'] as string;
 
-  // 3) Idempotencia: webhook_id UNIQUE. Un reenvío responde 2xx y no hace nada más.
+  // 3) Registro del evento (webhook_id UNIQUE). Un reenvío NO se descarta: cada paso siguiente es
+  // idempotente por UNIQUE, así un reintento completa lo que un fallo parcial dejó a medias.
   try {
     await repo.insertEventoWebhook({
       webhook_id: webhookId,
@@ -56,53 +57,65 @@ export async function procesarPeyWebhook(deps: WebhookDeps, input: WebhookInput)
       payload: { transactionId: evento.transactionId, codiQrId: evento.codiQrId, amount: evento.amount, numRef: evento.numRef, datePaid: evento.datePaid },
     });
   } catch (e) {
-    if (e instanceof DuplicateKeyError) return OK;
-    throw e;
+    if (!(e instanceof DuplicateKeyError)) throw e;
   }
 
   const cobro = await repo.getCobroPorQrId(evento.codiQrId);
   if (!cobro) return OK; // QR desconocido: nada que confirmar
 
   const datePaid = new Date(evento.datePaid * 1000);
-  const yaPagado = cobro.estado === 'PAGADO';
-  const expirado = !yaPagado && estadoEfectivo(cobro, ahora) === 'EXPIRADO';
+  const buscarPago = async () =>
+    (await repo.listPagosCodi(cobro.id)).find((p) => p.transaction_id === evento.transactionId);
 
-  // 4) Pago que no corresponde a este cobro (monto distinto): no confirma nada.
-  if (!yaPagado && evento.amount_centavos !== cobro.monto_centavos) return OK;
-
-  // 5) Registrar el pago. transaction_id UNIQUE: un reenvío con otro webhook_id tampoco duplica la venta.
-  try {
-    await repo.insertPagoCodi({
-      transaction_id: evento.transactionId,
-      cobro_id: cobro.id,
-      pey_qr_id: evento.codiQrId,
-      monto_centavos: evento.amount_centavos,
-      date_paid: datePaid,
-      num_ref: evento.numRef,
-      tracking_key: null,
-      bank_code: null,
-      es_adicional: yaPagado,
-      requiere_revision: yaPagado || expirado,
-    });
-  } catch (e) {
-    if (e instanceof DuplicateKeyError) return OK;
-    throw e;
+  // 4) Pago registrado (por este intento o uno anterior fallido): su clasificación ya está fijada.
+  let pago = await buscarPago();
+  if (!pago) {
+    const yaPagado = cobro.estado === 'PAGADO';
+    const expirado = !yaPagado && estadoEfectivo(cobro, ahora) === 'EXPIRADO';
+    // Monto distinto de un cobro aún no pagado: no confirma nada.
+    if (!yaPagado && evento.amount_centavos !== cobro.monto_centavos) return OK;
+    // transaction_id UNIQUE: si otra entrega concurrente ya lo insertó, se reutiliza su fila.
+    try {
+      await repo.insertPagoCodi({
+        transaction_id: evento.transactionId,
+        cobro_id: cobro.id,
+        pey_qr_id: evento.codiQrId,
+        monto_centavos: evento.amount_centavos,
+        date_paid: datePaid,
+        num_ref: evento.numRef,
+        tracking_key: null,
+        bank_code: null,
+        es_adicional: yaPagado,
+        requiere_revision: yaPagado || expirado,
+      });
+    } catch (e) {
+      if (!(e instanceof DuplicateKeyError)) throw e;
+    }
+    pago = await buscarPago();
+    if (!pago) throw new Error(`pago ${evento.transactionId} no quedó registrado`);
   }
 
-  // 6) Cada transactionId cuenta como una venta CODI. Solo la primera vez cambia el cobro a PAGADO.
-  if (!yaPagado) {
+  // 5) El cobro pasa a PAGADO una sola vez. Un pago adicional ya lo encuentra PAGADO.
+  if (cobro.estado !== 'PAGADO') {
     await repo.actualizarCobro(cobro.id, { estado: 'PAGADO', pagado_en: datePaid });
   }
-  await repo.insertVenta({
-    comercio_id: cobro.comercio_id,
-    metodo: 'CODI',
-    monto_centavos: evento.amount_centavos,
-    cobro_id: cobro.id,
-    transaction_id: evento.transactionId,
-    client_uuid: randomUUID(),
-    origen: 'app',
-    registrada_en: ahora,
-  });
+
+  // 6) Cada transactionId cuenta como una venta CODI (transaction_id UNIQUE: no se duplica).
+  try {
+    await repo.insertVenta({
+      comercio_id: cobro.comercio_id,
+      metodo: 'CODI',
+      monto_centavos: pago.monto_centavos,
+      cobro_id: cobro.id,
+      transaction_id: evento.transactionId,
+      client_uuid: randomUUID(),
+      origen: 'app',
+      registrada_en: ahora,
+    });
+  } catch (e) {
+    if (!(e instanceof DuplicateKeyError)) throw e;
+  }
+
   await repo.marcarEventoProcesado(webhookId, ahora);
   return OK;
 }
