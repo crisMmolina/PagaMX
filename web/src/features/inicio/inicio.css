@@ -1,0 +1,23 @@
+.inicio__modo {
+  margin: calc(var(--sp-24) * -1) 0 0;
+}
+
+.inicio__acciones {
+  display: grid;
+  gap: var(--sp-16);
+  margin-top: var(--sp-24);
+}
+
+.inicio__acciones .btn {
+  width: 100%;
+}
+
+.inicio__nota {
+  margin: 0;
+  color: var(--text-2);
+}
+
+.inicio__salir {
+  margin: 0;
+  justify-self: start;
+}
