@@ -9,3 +9,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797355547 | deadline decision/PMX-004-1797353975/1797354875 | BLOCKED_OTHER_TASK | Option: Direction R1 v1 Tianguis en mapa; Why: cris picked v1 first (v5 second) by looking at the R1 captures; picks in .uak/design/rounds/R1/picks.json at 16:51Z; no money, accounts, publishing or scope expansion.
 - 1797361901 | PMX-010 | Héroe usa solo la pantalla real de ¡Pago recibido! a tamaño nativo, sin capturas escaladas ilegibles | Why: El jurado debe poder leer el monto y la frase de la voz en el fold de 1280 y 390
 - 1797362394 | PMX-006 | cobro RECHAZADO si Pey falla; Pey por fetch con Bearer | Why: Pey caido no debe dejar un PENDIENTE sin QR
+- 1797362423 | PMX-005 | La cookie de sesión vive en features/auth/session.ts para que cobros/ventas la reusen; app.ts intacto inyectando repo | (() => Repo) | Why: PMX-006/007/008 necesitan el comercio_id de la sesión sin editar el archivo de PMX-001
