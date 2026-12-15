@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
-import { AmountCard, Button, PageHeader, PageLayout, StatusChip, Surface } from '../../lib/ui';
-import { estadoChip, etiquetaMetodo, etiquetaOrigen, formatMXN, type EstadoApi } from './resumen';
+import { AmountCard, Button, ButtonLink, PageHeader, PageLayout, StatusChip, Surface } from '../../lib/ui';
+import { estadoChip, etiquetaMetodo, formatMXN, horaMexico, type EstadoApi } from './resumen';
+
+const LIMITE_HISTORIAL = 8;
 
 interface Venta {
   id: string;
@@ -26,6 +28,7 @@ export default function Ventas() {
   const [datos, setDatos] = useState<{ resumen: Resumen; historial: Venta[] } | null>(null);
   const [error, setError] = useState(false);
   const [intento, setIntento] = useState(0);
+  const [verTodas, setVerTodas] = useState(false);
 
   useEffect(() => {
     setError(false);
@@ -73,30 +76,39 @@ export default function Ventas() {
         <div
           role="img"
           aria-label={`Efectivo ${resumen.pct_efectivo} %, CoDi ${resumen.pct_codi} %`}
-          style={{ display: 'flex', height: 16, borderRadius: 8, overflow: 'hidden', margin: '16px 0', border: '1px solid var(--border)' }}
+          style={{ display: 'flex', height: 24, borderRadius: 8, overflow: 'hidden', margin: '16px 0 12px', border: '1px solid var(--border)' }}
         >
           <div style={{ width: `${resumen.pct_efectivo}%`, background: 'var(--accent)' }} />
           <div style={{ width: `${resumen.pct_codi}%`, background: 'var(--warn)' }} />
         </div>
-        <p style={{ margin: 0, fontVariantNumeric: 'tabular-nums' }}>
-          Efectivo {resumen.pct_efectivo} % · {formatMXN(resumen.efectivo)}
-          {'  ·  '}
-          CoDi {resumen.pct_codi} % · {formatMXN(resumen.codi)}
-        </p>
+        <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexWrap: 'wrap', gap: '8px 24px', fontVariantNumeric: 'tabular-nums' }}>
+          <li style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <span aria-hidden style={{ width: 12, height: 12, borderRadius: 3, background: 'var(--accent)' }} />
+            Efectivo {resumen.pct_efectivo} % · {formatMXN(resumen.efectivo)}
+          </li>
+          <li style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <span aria-hidden style={{ width: 12, height: 12, borderRadius: 3, background: 'var(--warn)' }} />
+            CoDi {resumen.pct_codi} % · {formatMXN(resumen.codi)}
+          </li>
+        </ul>
       </Surface>
       <div style={{ height: 24 }} />
       <Surface>
         <h2 style={{ margin: '0 0 12px', fontSize: 20 }}>Historial</h2>
-        {historial.length === 0 && <p style={{ margin: 0 }}>Aún no hay ventas hoy.</p>}
+        {historial.length === 0 && (
+          <div>
+            <p style={{ margin: '0 0 16px' }}>Aún no hay ventas hoy. Registra la primera para verla aquí.</p>
+            <ButtonLink to="/app/cobrar" variant="secondary">Cobrar</ButtonLink>
+          </div>
+        )}
         <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gap: 12 }}>
-          {historial.map((v) => {
+          {(verTodas ? historial : historial.slice(0, LIMITE_HISTORIAL)).map((v) => {
             const chip = estadoChip(v.cobro_estado);
-            const etiqueta = etiquetaOrigen(v.origen);
             return (
               <li key={v.id} style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 12 }}>
                 <span>
                   {etiquetaMetodo(v.metodo)}
-                  {etiqueta && <small style={{ display: 'block', color: 'var(--text-2)' }}>{etiqueta}</small>}
+                  <small style={{ display: 'block', color: 'var(--text-2)' }}>{horaMexico(v.registrada_en)}</small>
                 </span>
                 <span style={{ fontVariantNumeric: 'tabular-nums' }}>{formatMXN(v.monto_centavos)}</span>
                 {chip && <StatusChip estado={chip} />}
@@ -104,6 +116,13 @@ export default function Ventas() {
             );
           })}
         </ul>
+        {historial.length > LIMITE_HISTORIAL && (
+          <div style={{ marginTop: 16 }}>
+            <Button size="md" variant="secondary" onClick={() => setVerTodas((v) => !v)}>
+              {verTodas ? 'Ver menos' : `Ver todas (${historial.length})`}
+            </Button>
+          </div>
+        )}
       </Surface>
     </PageLayout>
   );

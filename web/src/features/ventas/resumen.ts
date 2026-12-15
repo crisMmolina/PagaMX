@@ -15,6 +15,11 @@ export function etiquetaOrigen(origen: 'app' | 'offline_sync' | 'demo_data'): st
   return origen === 'demo_data' ? 'Datos de ejemplo' : null;
 }
 
+/** Hora local de la venta en America/Mexico_City (HH:MM). */
+export function horaMexico(iso: string): string {
+  return new Intl.DateTimeFormat('es-MX', { hour: '2-digit', minute: '2-digit', timeZone: 'America/Mexico_City' }).format(new Date(iso));
+}
+
 export function etiquetaMetodo(metodo: 'EFECTIVO' | 'CODI'): string {
   return metodo === 'EFECTIVO' ? 'Efectivo' : 'CoDi';
 }
