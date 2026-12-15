@@ -5,6 +5,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1797362239	board	-	0	-	1261	-	other
 1797362251	next	-	0	-	2109	-	other
 1797362268	dash	-	0	-	1622	-	other
@@ -57,3 +58,17 @@
 1797375535	msg	-	0	-	8576	rafa-2	other
 1797375545	release	PMX-009	0	-	10358	rafa-2	other
 1797375572	board	-	0	-	1142	rafa-1	other
+1797375877	status	PMX-014	0	-	10830	rafa-2	other
+1797375898	review	PMX-014	0	-	20688	rafa-2	antigravity
+1797375942	status	PMX-014	0	-	8756	-	other
+1797376017	review	PMX-014	0	-	9315	rafa-2	antigravity
+1797376056	inbox	-	0	-	39195	rafa-2	other
+1797376058	board	-	0	-	1747	rafa-2	other
+1797376112	status	PMX-015	0	-	5382	rafa-2	other
+1797376120	review	PMX-015	0	-	8053	rafa-2	antigravity
+1797376129	status	PMX-015	0	-	5149	-	other
+1797376189	review	PMX-015	0	-	10280	rafa-2	antigravity
+1797376194	inbox	-	0	-	4867	rafa-2	other
+1797376195	board	-	0	-	1412	rafa-2	other
+1797376370	next	-	0	-	26341	rafa-2	other
+1797376372	status	PMX-011	0	-	2661	rafa-2	other
