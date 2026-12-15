@@ -8,7 +8,7 @@
   font: 600 var(--fs-16)/1 var(--font-body); text-decoration: none; cursor: pointer;
 }
 .btn--md { min-height: var(--hit-primary); font-size: var(--fs-20); }
-.btn--sm { min-height: 40px; font-size: var(--fs-14); padding: 0 var(--sp-16); }
+.btn--sm { min-height: var(--hit); font-size: var(--fs-14); padding: 0 var(--sp-16); }
 .btn--primary { background: var(--accent); color: var(--accent-ink); }
 .btn--primary:hover { background: var(--accent-press); }
 .btn--secondary { background: var(--surface); color: var(--text); border-color: var(--border); }
@@ -43,7 +43,7 @@
 .nav-bar { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-16); padding: var(--sp-16) var(--sp-24); border-bottom: 1px solid var(--border); background: var(--surface); }
 .nav-bar__brand { font: 700 var(--fs-20)/1 var(--font-display); color: var(--text); text-decoration: none; }
 .nav-bar__views { display: flex; gap: 0; border: 1px solid var(--border); border-radius: 999px; padding: 4px; }
-.nav-bar__views a { min-height: 40px; display: inline-flex; align-items: center; padding: 0 var(--sp-16); border-radius: 999px; color: var(--text-2); text-decoration: none; font-weight: 600; }
+.nav-bar__views a { min-height: var(--hit); display: inline-flex; align-items: center; padding: 0 var(--sp-16); border-radius: 999px; color: var(--text-2); text-decoration: none; font-weight: 600; }
 .nav-bar__views a[aria-current="page"] { background: var(--accent); color: var(--accent-ink); }
 .app-shell__main { background-image: radial-gradient(circle, rgb(37 46 41 / 0.13) 1.2px, transparent 1.6px); background-size: 14px 14px; flex: 1; width: min(var(--content), calc(100% - 48px)); margin: 0 auto; padding: var(--sp-32) 0 var(--sp-64); }
 .page-header { margin-bottom: var(--sp-24); }
