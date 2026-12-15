@@ -1,0 +1,9 @@
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+1797353296	next	-	0	-	112006	-	claude-code
+1797353314	status	-	0	-	12716	-	claude-code
+1797353322	graph	-	0	-	6532	-	claude-code
+1797353348	graph	-	0	-	9140	-	claude-code
+1797353371	status	PMX-002	0	-	14210	-	claude-code
+1797353455	status	PMX-002	0	-	13121	-	claude-code
+1797353469	status	PMX-002	0	-	8321	-	claude-code
+1797353516	review	PMX-002	3	conflict	12787	alexis-omar-2	claude-code
