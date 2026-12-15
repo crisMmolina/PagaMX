@@ -147,9 +147,9 @@ describe('webhook codi.qr.payment_received (IDEA §5)', () => {
     expect((await procesarPeyWebhook({ repo, secret: SECRET, ahora }, entrega)).status).toBe(200);
 
     expect((await repo.getCobro(cobro.id))?.estado).toBe('PAGADO');
-    const pagos = await repo.listPagosCodi(cobro.id);
-    expect(pagos).toHaveLength(1);
-    expect(pagos[0]).toMatchObject({ transaction_id: 'TX5', es_adicional: false, requiere_revision: false });
+    expect((await repo.listPagosCodi(cobro.id))).toHaveLength(1);
+    const [pago] = await repo.listPagosCodi(cobro.id);
+    expect(pago).toMatchObject({ transaction_id: 'TX5', es_adicional: false, requiere_revision: false });
     expect((await repo.resumenDia(comercio.id, diaMexico(new Date()))).num_ventas).toBe(1);
   });
 
