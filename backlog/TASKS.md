@@ -49,3 +49,15 @@ Append-only; added to .uak/TASKS.md from main. Why: adding tasks never waits for
 - **Acceptance:**
   - PMX-007 follow-up: pantalla Pagado real (monto del cobro, voz, Nuevo cobro) + nit es_adicional tras reintento
 - **Verify:** `npm run typecheck && npx vitest run server/src/features/webhooks web/src/lib/voz.test.ts web/src/features/confirmacion`
+
+## PMX-016 · Inicio muestra total real del dia desde /api/ventas?dia=hoy (follow-up of PMX-005)
+
+- **Type:** follow-up
+- **Priority:** P1
+- **Depends on:** PMX-005
+- **Follow-up of:** PMX-005
+- **Paths:** server/src/features/auth/, web/src/features/auth/, web/src/features/inicio/
+- **Freeze-Allowed:** no
+- **Acceptance:**
+  - Inicio muestra total real del dia desde /api/ventas?dia=hoy
+- **Verify:** `npm run typecheck && npx vitest run server/src/features/auth web/src/features/auth web/src/features/inicio`
