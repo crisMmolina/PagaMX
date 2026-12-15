@@ -1,0 +1,10 @@
+{
+  "name": "PagaMX",
+  "short_name": "PagaMX",
+  "lang": "es-MX",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0f766e",
+  "icons": []
+}
