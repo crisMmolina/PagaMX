@@ -1,59 +1,66 @@
-# PROJECT · <product name> (marathon mode)
+# PROJECT · <event name> (sprint mode)
 
-> The project constitution. Humans change it by reviewed PR. uak reads the last block from the remote `main`.
+> Filled in by `/uak-setup` with the human at minute 0. uak reads the flat fields of the last block from
+> the remote `main`, so a stale worktree can never change permissions.
 
-## Purpose
-`<For whom, what problem, what measurable outcome.>`
+## Event
+| Field | Value |
+|---|---|
+| Event / challenge | `<name, number, official URL>` |
+| Start | `<YYYY-MM-DD HH:MM IANA zone>` |
+| Official deadline | `<YYYY-MM-DD HH:MM IANA zone>` · platforms: `<platform, form, repo>` |
+| Freeze | `uak clock START DEADLINE ZONE --write` (15% of the event, 30 min to 6 h) → `Freeze-Epoch` |
+| Clean rehearsal / plan B | `<deadline − 2 h>` |
+| Internal submission | `<deadline − 1 h>` |
+| Humans | `<name: role>` · submission owner: `<name>` (starts at T−8 h) |
+| Agents | `<name-1, name-2>` per human (max 2) |
+| Machines | `<laptop, Jetson…>` · ports already taken: `<8000…>` |
 
-## Non-negotiable principles
-1. Secure and private by default: least privilege, personal data encrypted and minimized.
-2. Nothing reaches `main` without green CI and human CODEOWNERS approval.
-3. Every decision that is costly to reverse has an ADR.
-4. `<domain principle, e.g. "every clinical number cites its source">`
+## Official rubric (weights sum to 100)
+| ID | Criterion | Weight | Evidence in the demo |
+|---|---|---:|---|
+| C1 | `<criterion>` | `<%>` | `<step or artifact>` |
 
-## Non-functional requirements (measurable)
-| Attribute | Target | Measured by |
+## Event rules
+| Topic | Confirmed rule | Source |
 |---|---|---|
-| Latency | p95 `<300 ms>` on `<critical endpoint>` | `<load test in CI / APM>` |
-| Availability | `<99.5 %>` monthly | `<monitor>` |
-| Data | RPO `<1 h>` · RTO `<4 h>` | `<backup + rehearsed restore>` |
-| Frontend | `<200 KB>` initial JS · LCP `<2.5 s>` | `<Lighthouse CI>` |
-| Coverage | `<80 %>` on domain and services | `<pytest --cov / vitest>` |
-| Cost | `<USD per 1k users/month>` | `<billing>` |
+| AI use / prior code | `<...>` | `<URL>` |
+| Data and licenses | `<...>` | `<URL>` |
+| Pitch and video limits | `<duration and format for each>` | `<URL>` |
+| Repository requirements and disqualification rules | `<...>` | `<URL>` |
+| Sponsor requirements, if required by the official rules | `<... or none>` | `<URL>` |
 
-## Environments and ownership
-| Env | URL | Deploys | Secrets in |
-|---|---|---|---|
-| dev | `<...>` | CI on merge | `<manager>` |
-| prod | `<...>` | a human, via a semver release | `<manager>` |
-
-CODEOWNERS: `<paths → people>` · On-call: `<person>` · Runbook: `docs/runbook.md`.
+## Plan B
+- A video of the whole flow at `<path>` (v1 at T−50%, final at T−2 h). Use it if `<network, mic, external API>` fails.
 
 ## Executable config
+A human sets `yes`. A missing field means `no`.
+
 ```text
-Mode: marathon
+Mode: sprint
 Backlog-Proposed-Epoch: 0
 Backlog-Approved: no
 Autonomy: yes
-Auto-Merge: no
+Auto-Merge: yes
 Review-Mode: claims
-Plan-Channel: main
+Plan-Channel: claims
 Freeze-Epoch: 0
-Lease-Seconds: 14400
-Review-Lease-Seconds: 86400
-Events-Per-Session: 150
+Lease-Seconds: 2700
+Review-Lease-Seconds: 14400
+Events-Per-Session: 100
 Checkpoint-Percent: 60
 Merge-Lease-Seconds: 1800
 Merge-Wait-Seconds: 180
-Max-Parallel-Subagents: 3
-Opus-Subagents-Per-Session: 4
+Merge-Adopt-Seconds: 300
+Max-Parallel-Subagents: 4
+Opus-Subagents-Per-Session: 2
 Pace: auto
-Subagent-Hard-Cap: 4
-Strong-Hard-Cap: 4
-Subagents-Per-Session: 30
-Subagents-Per-Machine: 6
+Subagent-Hard-Cap: 6
+Strong-Hard-Cap: 3
+Subagents-Per-Session: 40
+Subagents-Per-Machine: 8
 Subagent-Burst-Per-Minute: 6
-Max-Worktree-Agents: 4
+Max-Worktree-Agents: 6
 Blackbox: on
 Live-URL: -
 Additive-Paths: -

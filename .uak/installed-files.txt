@@ -80,6 +80,8 @@
 .agents/skills/test-first/SKILL.md
 .agents/skills/uak-advise/SKILL.md
 .agents/skills/uak-advise/agents/openai.yaml
+.agents/skills/uak-demo/SKILL.md
+.agents/skills/uak-demo/agents/openai.yaml
 .agents/skills/uak-design-lock/SKILL.md
 .agents/skills/uak-design-lock/agents/openai.yaml
 .agents/skills/uak-handoff/SKILL.md
@@ -118,6 +120,7 @@
 .claude/agents/uak-runner.md
 .claude/agents/uak-scout.md
 .claude/commands/uak-advise.md
+.claude/commands/uak-demo.md
 .claude/commands/uak-design-lock.md
 .claude/commands/uak-handoff.md
 .claude/commands/uak-loop.md
@@ -241,6 +244,7 @@
 .gemini/agents/uak-runner.md
 .gemini/agents/uak-scout.md
 .gemini/commands/uak-advise.toml
+.gemini/commands/uak-demo.toml
 .gemini/commands/uak-design-lock.toml
 .gemini/commands/uak-handoff.toml
 .gemini/commands/uak-loop.toml
