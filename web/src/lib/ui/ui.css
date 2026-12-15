@@ -66,3 +66,14 @@
 
 /* Route dot takes the text ink, not a literal hex. */
 .route__dot { fill: var(--text); }
+
+/* QR screen: two columns from 820 px (amount and state left, map and QR right); stacked at 390. */
+.cobro-grid { display: grid; gap: var(--sp-24); align-items: center; }
+@media (min-width: 820px) { .cobro-grid { grid-template-columns: 1fr 1fr; } }
+.cobro-visual { display: grid; justify-items: center; gap: var(--sp-16); }
+.map { width: 100%; max-width: 420px; height: auto; border: 1px solid var(--border); border-radius: var(--r-md); background: var(--bg); }
+.map .street { stroke: var(--border); stroke-width: 14; fill: none; }
+.map .route-line { stroke: var(--text); stroke-width: 5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.map .pin { fill: var(--accent); }
+.map .pin-end { fill: var(--surface); stroke: var(--accent); stroke-width: 4; }
+.map text { font: 600 15px var(--font-body); fill: var(--text); }

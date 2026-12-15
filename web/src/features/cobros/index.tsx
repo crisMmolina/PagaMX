@@ -24,25 +24,42 @@ export function CobrarPage() {
   );
 }
 
-/** Pantalla fija: QR de cobro (detail). Muestra el QR y el estado del cobro. */
+/** Pantalla fija: QR de cobro (detail). Mapa de la ruta del cobro, el QR y el estado. */
 export function CobroQR() {
   const { id = 'demo' } = useParams();
   const [src, setSrc] = useState<string>('');
   useEffect(() => {
-    QRCode.toDataURL(`pagamx:cobro:${id}`, { margin: 1, width: 200, color: { dark: '#252E29', light: '#FFFFFF' } }).then(setSrc); // design-lint: ok — QR print pair, canvas cannot read CSS vars
+    // The QR is drawn on a canvas, which cannot read CSS variables: read the tokens at runtime.
+    const css = getComputedStyle(document.documentElement);
+    const dark = css.getPropertyValue('--text').trim() || 'black';
+    const light = css.getPropertyValue('--surface').trim() || 'white';
+    QRCode.toDataURL(`pagamx:cobro:${id}`, { margin: 1, width: 200, color: { dark, light } }).then(setSrc);
   }, [id]);
   return (
     <PageLayout>
       <PageHeader title="QR de cobro" />
       <Surface>
-        <AmountCard label="Cobro de Don José" amount="$85.00" />
-        <svg className="route" viewBox="0 0 360 56" aria-hidden="true"><path d="M8 40 H120 V16 H250 V40 H352" /><circle className="route__dot" cx="8" cy="40" r="6" /><circle className="route__end" cx="352" cy="40" r="8" /></svg>
-        <div style={{ display: 'grid', justifyItems: 'center', gap: 16, marginTop: 24 }}>
-          {src ? <img src={src} alt="QR de cobro CoDi" width={200} height={200} /> : null}
-          <StatusChip estado="pendiente" />
+        <div className="cobro-grid">
+          <div>
+            <AmountCard label="Cobro de Don José" amount="$85.00" />
+            <div style={{ display: 'flex', justifyContent: 'center', marginTop: 16 }}>
+              <StatusChip estado="pendiente" />
+            </div>
+            <div style={{ height: 24 }} />
+            <Button size="md" variant="secondary">Repetir aviso</Button>
+          </div>
+          <div className="cobro-visual">
+            <svg className="map" viewBox="0 0 420 160" role="img" aria-label="Mapa: del puesto de Don José al comprador por la misma calle">
+              <path className="street" d="M0 40 H420 M0 120 H420 M80 0 V160 M260 0 V160 M340 0 V160" />
+              <path className="route-line" d="M80 120 H180 V40 H340" />
+              <circle className="pin" cx="80" cy="120" r="9" />
+              <circle className="pin-end" cx="340" cy="40" r="9" />
+              <text x="96" y="148">Tu puesto</text>
+              <text x="252" y="26">Comprador</text>
+            </svg>
+            {src ? <img src={src} alt="QR de cobro CoDi" width={200} height={200} /> : null}
+          </div>
         </div>
-        <div style={{ height: 24 }} />
-        <Button size="md" variant="secondary">Repetir aviso</Button>
       </Surface>
     </PageLayout>
   );
