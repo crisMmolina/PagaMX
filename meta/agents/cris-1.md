@@ -1,0 +1,11 @@
+# cris-1
+Agent: cris-1
+Started: 1797361845
+Events: 1
+Events-Since-Checkpoint: 1
+Checkpoints: 0
+Sessions: 1
+Last-Checkpoint: 0
+Human: cris
+Last-Session: cris-1-1797360819
+Updated: 1797361845
