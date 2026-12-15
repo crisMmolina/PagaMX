@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { PageHeader, PageLayout, StatusChip, Surface, AmountCard } from '../../lib/ui';
+import { AmountCard, Button, PageHeader, PageLayout, StatusChip, Surface } from '../../lib/ui';
 import { estadoChip, etiquetaMetodo, etiquetaOrigen, formatMXN, type EstadoApi } from './resumen';
 
 interface Venta {
@@ -25,19 +25,25 @@ interface Resumen {
 export default function Ventas() {
   const [datos, setDatos] = useState<{ resumen: Resumen; historial: Venta[] } | null>(null);
   const [error, setError] = useState(false);
+  const [intento, setIntento] = useState(0);
 
   useEffect(() => {
+    setError(false);
+    setDatos(null);
     fetch('/api/ventas?dia=hoy', { credentials: 'include' })
       .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
       .then(setDatos)
       .catch(() => setError(true));
-  }, []);
+  }, [intento]);
 
   if (error) {
     return (
       <PageLayout>
         <PageHeader title="Mis ventas" />
-        <Surface><p style={{ margin: 0 }}>No pudimos cargar las ventas. Intenta de nuevo.</p></Surface>
+        <Surface>
+          <p style={{ margin: '0 0 16px' }}>No pudimos cargar las ventas de hoy.</p>
+          <Button size="md" variant="secondary" onClick={() => setIntento((n) => n + 1)}>Reintentar</Button>
+        </Surface>
       </PageLayout>
     );
   }
@@ -45,7 +51,14 @@ export default function Ventas() {
     return (
       <PageLayout>
         <PageHeader title="Mis ventas" />
-        <Surface><p style={{ margin: 0 }}>Cargando…</p></Surface>
+        <Surface aria-busy="true">
+          <div aria-hidden style={{ display: 'grid', gap: 12 }}>
+            <div style={{ height: 40, width: '60%', borderRadius: 8, background: 'var(--border)' }} />
+            <div style={{ height: 16, borderRadius: 8, background: 'var(--border)' }} />
+            <div style={{ height: 16, width: '80%', borderRadius: 8, background: 'var(--border)' }} />
+          </div>
+          <p style={{ margin: '16px 0 0', color: 'var(--text-2)' }}>Cargando las ventas de hoy…</p>
+        </Surface>
       </PageLayout>
     );
   }
@@ -80,7 +93,7 @@ export default function Ventas() {
             const chip = estadoChip(v.cobro_estado);
             const etiqueta = etiquetaOrigen(v.origen);
             return (
-              <li key={v.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12 }}>
+              <li key={v.id} style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 12 }}>
                 <span>
                   {etiquetaMetodo(v.metodo)}
                   {etiqueta && <small style={{ display: 'block', color: 'var(--text-2)' }}>{etiqueta}</small>}
