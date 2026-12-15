@@ -1,0 +1,11 @@
+# cris-2
+Agent: cris-2
+Started: 1797361964
+Events: 1
+Events-Since-Checkpoint: 1
+Checkpoints: 0
+Sessions: 1
+Last-Checkpoint: 0
+Human: Metrichugo
+Last-Session: cris-2-1797361964
+Updated: 1797361964
