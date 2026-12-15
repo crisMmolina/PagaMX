@@ -1,11 +1,11 @@
 # rafa-2
 Agent: rafa-2
 Started: 1797366559
-Events: 14
-Events-Since-Checkpoint: 4
-Checkpoints: 2
+Events: 15
+Events-Since-Checkpoint: 0
+Checkpoints: 3
 Sessions: 4
-Last-Checkpoint: 1797374548
+Last-Checkpoint: 1797375244
 Human: Rafa3
 Last-Session: rafa-2-1797374999
-Updated: 1797375003
+Updated: 1797375244
