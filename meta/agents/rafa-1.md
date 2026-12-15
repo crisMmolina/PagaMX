@@ -1,0 +1,10 @@
+# rafa-1
+Agent: rafa-1
+Started: 1797363287
+Events: 3
+Events-Since-Checkpoint: 3
+Checkpoints: 0
+Sessions: 1
+Last-Checkpoint: 0
+Last-Session: stable
+Updated: 1797363287
