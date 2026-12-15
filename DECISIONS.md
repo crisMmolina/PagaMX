@@ -18,3 +18,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797370610 | deadline lease/PMX-008/1797367335 | REQUIRES_RECOVERY | Claim kept; read the summary and use release --expired --read-summary. No work is deleted.
 - 1797371907 | PMX-013 | follow-up of PMX-007 by alexis-omar-4: PMX-007 follow-up: redelivery tras fallo parcial completa la venta (review #54) | Why: same Paths, no scope change
 - 1797373527 | deadline lease/PMX-008/1797373452 | REQUIRES_RECOVERY | Claim kept; read the summary and use release --expired --read-summary. No work is deleted.
+- 1797374548 | PMX-008 | Efectivo en --text-2 y CoDi en --accent sin spacer redundante | Why: Resuelve P1 de design-critic y cumple IDEA §4 pasos 5-6 y A7
