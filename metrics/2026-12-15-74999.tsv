@@ -1,4 +1,5 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1797360639	next	-	0	-	5000	-	other
 1797361835	clock	-	2	-	0	-	other
 1797360646	status	-	0	-	4000	-	other
@@ -12,3 +13,41 @@
 1797360707	status	PMX-002	0	-	3000	-	other
 1797361162	claim	PMX-010	1	push-failed	2000	cris-1	other
 1797361270	inbox	-	0	-	1000	cris-1	opencode
+1797361835	status	-	0	-	2000	cris-1	opencode
+1797361845	claim	PMX-010	0	-	3000	cris-1	opencode
+1797361901	checkpoint	PMX-010	0	-	4000	cris-1	opencode
+1797361907	next	-	0	-	0	cris-1	opencode
+1797361936	done	PMX-010	0	-	7000	cris-1	opencode
+1797361946	next	-	0	-	3000	cris-1	opencode
+1797361963	status	PMX-005	0	-	1000	cris-2	opencode
+1797361964	claim	PMX-005	0	-	4000	cris-2	opencode
+1797361968	inbox	-	0	-	2000	cris-2	opencode
+1797363686	red	PMX-005	1	-	0	cris-2	opencode
+1797363686	red	PMX-005	0	-	3000	cris-2	opencode
+1797362387	msg	-	0	-	4000	cris-2	opencode
+1797362399	msg	-	0	-	7000	cris-2	opencode
+1797362423	checkpoint	PMX-005	0	-	8000	cris-2	opencode
+1797363686
+1797362430	status	-	1	-	0	cris-2	opencode
+1797362430	inbox	-	0	-	1000	cris-2	other
+1797362461	merge	PMX-010	0	-	29000	cris-1	opencode
+1797362477	done	PMX-005	0	-	7000	cris-2	opencode
+1797362492	msg	-	0	-	3000	cris-2	opencode
+1797362495	msg	-	0	-	7000	cris-2	opencode
+1797362502	msg	-	0	-	3000	cris-2	opencode
+1797362506	followup	PMX-001	0	-	7000	cris-2	opencode
+1797362513	status	PMX-006	0	-	1000	cris-2	opencode
+1797362517	review	PMX-006	0	-	4000	cris-2	opencode
+1797362524	status	PMX-006	0	-	4000	cris-2	opencode
+1797362579	status	PMX-007	0	-	3000	cris-2	opencode
+1797362579	review	PMX-006	0	-	6000	cris-2	opencode
+1797362591	status	-	0	-	0	cris-2	opencode
+1797362610	merge	PMX-006	3	-	4000	cris-1	opencode
+1797362622	status	PMX-012	0	-	1000	cris-1	opencode
+1797362624	claim	PMX-012	3	overlap	5000	cris-1	opencode
+1797362643	status	PMX-011	0	-	1000	cris-1	opencode
+1797362644	claim	PMX-011	3	dependency-pending	2000	cris-1	opencode
+1797363686	board	-	0	-	1000	cris-1	other
+1797362658	status	PMX-009	0	-	2000	cris-1	opencode
+1797362660	claim	PMX-009	3	dependency-in-review	2000	cris-1	opencode
+1797362666	merge	PMX-006	3	-	4000	cris-1	opencode
