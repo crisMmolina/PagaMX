@@ -1,16 +1,15 @@
 # STATE
 
 Phase: execution
-Updated: 1797370696
-AVAILABLE: PMX-009 PMX-011 PMX-003 
-CLAIMED: PMX-008 
+Updated: 1797370740
+AVAILABLE: PMX-009 PMX-011 PMX-003 PMX-008 
+CLAIMED: -
 BLOCKED: -
 REVIEW: -
 INTEGRATED: PMX-001 PMX-002 PMX-004 PMX-005 PMX-006 PMX-007 PMX-010 PMX-012 
 CANCELLED: -
 
 Claims (first 24; status --task ID shows detail):
-PMX-008 | CLAIMED | cris-1 | until 1797367335 (EXPIRED: release --expired --read-summary TOKEN)
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):

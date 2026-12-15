@@ -12,3 +12,4 @@
 - 1797361916 | CLAIMED | alexis-omar-1 | claim; next: test `registers_cash_sale` contra `FakeRepo`. | Harness: unknown | Model: unknown
 - 1797364629 | AVAILABLE | cris-1 | release; claim released by cris-1; reason: -; summary kept | Harness: opencode | Model: deepseek-v4.1-flash-free
 - 1797364635 | CLAIMED | cris-1 | claim; next: test `registers_cash_sale` contra `FakeRepo`. | Harness: opencode | Model: deepseek-v4.1-flash-free
+- 1797370740 | AVAILABLE | rafa-2 | release; claim released by rafa-2; reason: -; summary kept | Harness: unknown | Model: unknown
