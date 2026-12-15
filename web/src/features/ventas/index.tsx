@@ -113,16 +113,16 @@ export default function Ventas() {
           aria-label={`Efectivo ${resumen.pct_efectivo} %, CoDi ${resumen.pct_codi} %`}
           style={{ display: 'flex', height: 24, borderRadius: 8, overflow: 'hidden', margin: '16px 0 12px', border: '1px solid var(--border)' }}
         >
-          <div style={{ width: `${resumen.pct_efectivo}%`, background: 'var(--accent)' }} />
-          <div style={{ width: `${resumen.pct_codi}%`, background: 'var(--warn)' }} />
+          <div style={{ width: `${resumen.pct_efectivo}%`, background: 'var(--text-2)' }} />
+          <div style={{ width: `${resumen.pct_codi}%`, background: 'var(--accent)' }} />
         </div>
         <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexWrap: 'wrap', gap: '8px 24px', fontVariantNumeric: 'tabular-nums' }}>
           <li style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-            <span aria-hidden style={{ width: 12, height: 12, borderRadius: 3, background: 'var(--accent)' }} />
+            <span aria-hidden style={{ width: 12, height: 12, borderRadius: 3, background: 'var(--text-2)' }} />
             Efectivo {resumen.pct_efectivo} % · {formatMXN(resumen.efectivo)}
           </li>
           <li style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-            <span aria-hidden style={{ width: 12, height: 12, borderRadius: 3, background: 'var(--warn)' }} />
+            <span aria-hidden style={{ width: 12, height: 12, borderRadius: 3, background: 'var(--accent)' }} />
             CoDi {resumen.pct_codi} % · {formatMXN(resumen.codi)}
           </li>
         </ul>
@@ -192,7 +192,6 @@ export default function Ventas() {
           )}
         </div>
       </Surface>
-      <div style={{ height: 24 }} />
       <Surface>
         <h2 style={{ margin: '0 0 12px', fontSize: 20 }}>Historial</h2>
         {historial.length === 0 && (
