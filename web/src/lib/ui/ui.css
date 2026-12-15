@@ -45,7 +45,7 @@
 .nav-bar__views { display: flex; gap: 0; border: 1px solid var(--border); border-radius: 999px; padding: 4px; }
 .nav-bar__views a { min-height: 40px; display: inline-flex; align-items: center; padding: 0 var(--sp-16); border-radius: 999px; color: var(--text-2); text-decoration: none; font-weight: 600; }
 .nav-bar__views a[aria-current="page"] { background: var(--accent); color: var(--accent-ink); }
-.app-shell__main { flex: 1; width: min(var(--content), calc(100% - 48px)); margin: 0 auto; padding: var(--sp-32) 0 var(--sp-64); }
+.app-shell__main { background-image: radial-gradient(circle, rgb(37 46 41 / 0.13) 1.2px, transparent 1.6px); background-size: 14px 14px; flex: 1; width: min(var(--content), calc(100% - 48px)); margin: 0 auto; padding: var(--sp-32) 0 var(--sp-64); }
 .page-header { margin-bottom: var(--sp-24); }
 .page-header h1 { font-size: var(--fs-40); }
 .page-layout { display: grid; gap: var(--sp-24); }
@@ -58,3 +58,8 @@
   .nav-bar.nav-bar--bottom { position: fixed; top: auto; bottom: 0; left: 0; right: 0; height: auto; align-self: auto; display: flex; justify-content: space-around; border-top: 1px solid var(--border); border-bottom: 0; padding: var(--sp-8) 0; }
   .nav-bar--bottom a { min-height: var(--hit); display: inline-flex; align-items: center; padding: 0 var(--sp-12); color: var(--text); text-decoration: none; font-weight: 600; }
 }
+
+/* Map signature: the cobro route on the street-grid background (DESIGN.md · the one memorable element). */
+.route { display: block; width: 100%; max-width: 360px; height: auto; margin: 0 auto; }
+.route path { fill: none; stroke: var(--text); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.route__end { fill: var(--accent); }

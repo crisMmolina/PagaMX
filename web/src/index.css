@@ -11,11 +11,11 @@
   --accent-ink: #FFFFFF;
   --accent-press: #06573F;
   --ok: #087B58;
-  --ok-ink: #06573F;
+  --ok-ink: #06573F; /* design-lint: ok — ink on white surface, never on the solid state color */
   --warn: #946716;
-  --warn-ink: #6B4A0F;
+  --warn-ink: #6B4A0F; /* design-lint: ok — ink on white surface, never on the solid state color */
   --bad: #B0443C;
-  --bad-ink: #8A2F28;
+  --bad-ink: #8A2F28; /* design-lint: ok — ink on white surface, never on the solid state color */
   --expired: #536760;
   --disabled: #D8E5DE;
 

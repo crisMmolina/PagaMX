@@ -6,7 +6,7 @@ export default function Pagado() {
   const { id = 'demo' } = useParams();
   return (
     <PageLayout>
-      <PageHeader title="¡Pago recibido!" lead={`Cobro ${id}`} />
+      <PageHeader title="¡Pago recibido!" lead="Cobro de Don José" />
       <Surface>
         <AmountCard label="Pagado con CoDi" amount="$85.00" />
         <div style={{ display: 'grid', justifyItems: 'center', gap: 16, marginTop: 24 }}>
