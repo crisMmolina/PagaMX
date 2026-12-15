@@ -1,15 +1,16 @@
 # STATE
 
 Phase: execution
-Updated: 1797352711
-AVAILABLE: PMX-002 PMX-005 PMX-006 PMX-007 PMX-008 PMX-009 PMX-010 PMX-011 
-CLAIMED: PMX-004 
+Updated: 1797352808
+AVAILABLE: PMX-005 PMX-006 PMX-007 PMX-008 PMX-009 PMX-010 PMX-011 
+CLAIMED: PMX-002 PMX-004 
 BLOCKED: PMX-003 
 REVIEW: -
 INTEGRATED: PMX-001 
 CANCELLED: -
 
 Claims (first 24; status --task ID shows detail):
+PMX-002 | CLAIMED | alexis-omar-1 | until 1797355508
 PMX-003 | BLOCKED | crismmolina-2 | until 1797318889 (EXPIRED: release --expired --read-summary TOKEN)
 PMX-004 | CLAIMED | crismmolina-1 | until 1797355411
 
