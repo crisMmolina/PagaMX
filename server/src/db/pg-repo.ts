@@ -88,9 +88,9 @@ export class PgRepo implements Repo {
 
   insertPagoCodi(p: NuevoPagoCodi): Promise<PagoCodi> {
     return run(() => this.one(
-      `INSERT INTO pagos_codi (transaction_id, cobro_id, pey_qr_id, monto_centavos, date_paid, num_ref, tracking_key, bank_code, es_adicional)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9) RETURNING *`,
-      [p.transaction_id, p.cobro_id, p.pey_qr_id, p.monto_centavos, p.date_paid, p.num_ref, p.tracking_key, p.bank_code, p.es_adicional],
+      `INSERT INTO pagos_codi (transaction_id, cobro_id, pey_qr_id, monto_centavos, date_paid, num_ref, tracking_key, bank_code, es_adicional, requiere_revision)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) RETURNING *`,
+      [p.transaction_id, p.cobro_id, p.pey_qr_id, p.monto_centavos, p.date_paid, p.num_ref, p.tracking_key, p.bank_code, p.es_adicional, p.requiere_revision],
       aPago,
     ) as Promise<PagoCodi>);
   }

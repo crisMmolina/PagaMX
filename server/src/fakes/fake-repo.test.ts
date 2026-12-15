@@ -14,6 +14,7 @@ const pago = (transaction_id: string) => ({
   tracking_key: null,
   bank_code: '40012',
   es_adicional: false,
+  requiere_revision: false,
 });
 
 describe('FakeRepo uniqueness (IDEA §5 idempotencia)', () => {
@@ -28,6 +29,14 @@ describe('FakeRepo uniqueness (IDEA §5 idempotencia)', () => {
     const evento = { webhook_id: 'msg_1', tipo: 'codi.qr.payment_received', firma_valida: true, payload: {} };
     await repo.insertEventoWebhook(evento);
     await expect(repo.insertEventoWebhook(evento)).rejects.toBeInstanceOf(DuplicateKeyError);
+  });
+
+  it('pago_tardio_queda_marcado_para_revision', async () => {
+    const repo = new FakeRepo();
+    await repo.insertPagoCodi({ ...pago('01TARDIO0000000000000000000'), cobro_id: 'cobro-expirado', es_adicional: true, requiere_revision: true });
+    const [p] = await repo.listPagosCodi('cobro-expirado');
+    expect(p.requiere_revision).toBe(true);
+    expect(p.es_adicional).toBe(true);
   });
 });
 

@@ -53,6 +53,8 @@ export interface PagoCodi {
   tracking_key: string | null;
   bank_code: string | null;
   es_adicional: boolean;
+  /** true si llega sobre un cobro ya PAGADO o EXPIRADO: se registra y se marca para conciliar (IDEA §5.4–5.5). */
+  requiere_revision: boolean;
   recibido_en: Date;
 }
 export type NuevoPagoCodi = Omit<PagoCodi, 'recibido_en'>;

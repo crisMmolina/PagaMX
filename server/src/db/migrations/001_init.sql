@@ -40,6 +40,7 @@ CREATE TABLE IF NOT EXISTS pagos_codi (
   tracking_key    text,
   bank_code       text,
   es_adicional    boolean NOT NULL DEFAULT false,
+  requiere_revision boolean NOT NULL DEFAULT false,
   recibido_en     timestamptz NOT NULL DEFAULT now()
 );
 CREATE INDEX IF NOT EXISTS pagos_codi_cobro ON pagos_codi (cobro_id);
