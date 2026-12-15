@@ -51,8 +51,13 @@ export default function Pagado() {
     <PageLayout>
       <PageHeader title="¡Pago recibido!" lead={cobro?.concepto ?? ''} />
       <Surface>
-        {error && <p role="alert">{error}</p>}
-        {pagado && (
+        {error && (
+          <p role="alert" style={{ margin: 0, textAlign: 'center', color: 'var(--bad-text)' }}>{error}</p>
+        )}
+        {!error && !cobro && (
+          <p style={{ margin: 0, textAlign: 'center', color: 'var(--text-2)' }}>Cargando cobro…</p>
+        )}
+        {cobro && pagado && (
           <>
             <AmountCard label="Pagado con CoDi" amount={formatoPago(cobro.monto_centavos)} />
             <div style={{ display: 'grid', justifyItems: 'center', gap: 16, marginTop: 24 }}>
@@ -60,6 +65,17 @@ export default function Pagado() {
               <p style={{ margin: 0, textAlign: 'center' }}>{textoPagoRecibido(cobro.monto_centavos)}</p>
             </div>
           </>
+        )}
+        {cobro && !pagado && (
+          <div style={{ display: 'grid', justifyItems: 'center', gap: 16 }}>
+            <StatusChip estado={cobro.estado === 'EXPIRADO' ? 'expirado' : 'pendiente'} />
+            <p style={{ margin: 0, textAlign: 'center' }}>
+              {cobro.estado === 'EXPIRADO'
+                ? 'Este cobro venció sin pago. Crea uno nuevo para cobrar.'
+                : 'Este cobro todavía no tiene pago. Muestra el QR al cliente.'}
+            </p>
+            {cobro.estado !== 'EXPIRADO' && <ButtonLink to={`/app/cobro/${cobro.id}`} variant="secondary" size="md">Ver QR</ButtonLink>}
+          </div>
         )}
         <div style={{ height: 24 }} />
         <ButtonLink to="/app/cobrar" size="md">Nuevo cobro</ButtonLink>
