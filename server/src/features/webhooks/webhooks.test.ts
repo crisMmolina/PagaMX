@@ -122,6 +122,35 @@ describe('webhook codi.qr.payment_received (IDEA §5)', () => {
     void ahora;
   });
 
+  it('redelivery_after_partial_failure_completes_sale', async () => {
+    const repo = new FakeRepo();
+    const comercio = await repo.insertComercio({
+      nombre_negocio: 'Frutas Don José', nombre_contacto: 'José', telefono: '5512345678',
+      pin_hash: 'hash-de-prueba', giro: null, modo_asistido: false, pey_bank_account_id: null,
+    });
+    const cobro = await repo.insertCobro({
+      comercio_id: comercio.id, monto_centavos: MONTO, concepto: 'Frutas y verduras', num_ref: '1234567',
+      pey_qr_id: QR_ID, qr_string: 'qr-de-prueba', expiration_s: 600, expira_en: new Date(Date.now() + 600_000),
+    });
+    // La primera entrega falla al insertar la venta (p. ej. caída de la base).
+    const insertVenta = repo.insertVenta.bind(repo);
+    let fallos = 1;
+    repo.insertVenta = async (v) => {
+      if (fallos-- > 0) throw new Error('db caída');
+      return insertVenta(v);
+    };
+    const ahora = () => new Date();
+    const entrega = pedido(pago('TX5'), { msgId: 'msg_5' });
+
+    await expect(procesarPeyWebhook({ repo, secret: SECRET, ahora }, entrega)).rejects.toThrow('db caída');
+    // El reenvío de Pey debe completar la venta, no responder 2xx sin nada.
+    expect((await procesarPeyWebhook({ repo, secret: SECRET, ahora }, entrega)).status).toBe(200);
+
+    expect((await repo.getCobro(cobro.id))?.estado).toBe('PAGADO');
+    expect((await repo.listPagosCodi(cobro.id))).toHaveLength(1);
+    expect((await repo.resumenDia(comercio.id, diaMexico(new Date()))).num_ventas).toBe(1);
+  });
+
   it('amount_mismatch_leaves_cobro_pending', async () => {
     const { repo, cobro, ahora } = await setup();
     const res = await procesarPeyWebhook({ repo, secret: SECRET, ahora }, pedido(pago('TX3', { amount: 99 })));
