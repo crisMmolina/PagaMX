@@ -6,7 +6,7 @@
 - Why: Resuelve P1 de design-critic y cumple IDEA §4 pasos 5-6 y A7
 - Failing: none
 - Commands: npm run typecheck && npx vitest run server/src/features/ventas web/src/features/ventas && bash .uak/bin/smoke --affected
-- Next: Review y merge a main
+- Next: Integrated in main: 90d1a9395ea34bd061a1786409c55de2f3c4a2e4
 
 ## History
 - 1797361916 | CLAIMED | alexis-omar-1 | claim; next: test `registers_cash_sale` contra `FakeRepo`. | Harness: unknown | Model: unknown
@@ -19,3 +19,4 @@
 - 1797374548 | REVIEW | rafa-2 | checkpoint; next: Review y merge a main | Harness: antigravity | Model: gemini
 - 1797374647 | REVIEW | rafa-1 | review; approve; SHA e36c0d355f037bf59546c3b519e6fcf277350583; reviewer rafa-1 (checks unknown) | Harness: antigravity | Model: gemini
 - 1797374662 | REVIEW | rafa-2 | heartbeat; lease until 1797389062 | Harness: antigravity | Model: gemini
+- 1797374704 | INTEGRATED | rafa-2 | merge; smoke and Verify PASS (smoke: train of 2: full); commit 90d1a9395ea34bd061a1786409c55de2f3c4a2e4; reviewer rafa-1 | Harness: antigravity | Model: gemini
