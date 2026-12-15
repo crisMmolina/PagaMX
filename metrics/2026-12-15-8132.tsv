@@ -4,6 +4,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1797362239	board	-	0	-	1261	-	other
 1797362251	next	-	0	-	2109	-	other
 1797362268	dash	-	0	-	1622	-	other
@@ -52,3 +53,7 @@
 1797366818	msg	-	0	-	8904	rafa-2	other
 1797373543	heartbeat	PMX-008	0	-	15841	rafa-2	other
 1797373894	status	PMX-008	0	-	39996	rafa-2	other
+1797375250	checkpoint	PMX-009	0	-	5687	rafa-2	other
+1797375535	msg	-	0	-	8576	rafa-2	other
+1797375545	release	PMX-009	0	-	10358	rafa-2	other
+1797375572	board	-	0	-	1142	rafa-1	other
