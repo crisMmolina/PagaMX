@@ -17,3 +17,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797366806 | PMX-012 | Usar lazyRepo(repoPorDefecto) y deteccion estructural de createVentasRouter/montarVentas para compatibilidad inmediata con PMX-008 | Why: Evita exigir DATABASE_URL en health/smoke y destraba PMX-008 sin tocar ventas/router.ts
 - 1797370610 | deadline lease/PMX-008/1797367335 | REQUIRES_RECOVERY | Claim kept; read the summary and use release --expired --read-summary. No work is deleted.
 - 1797371907 | PMX-013 | follow-up of PMX-007 by alexis-omar-4: PMX-007 follow-up: redelivery tras fallo parcial completa la venta (review #54) | Why: same Paths, no scope change
+- 1797373527 | deadline lease/PMX-008/1797373452 | REQUIRES_RECOVERY | Claim kept; read the summary and use release --expired --read-summary. No work is deleted.

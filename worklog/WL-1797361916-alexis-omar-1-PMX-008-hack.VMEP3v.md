@@ -14,3 +14,4 @@
 - 1797364635 | CLAIMED | cris-1 | claim; next: test `registers_cash_sale` contra `FakeRepo`. | Harness: opencode | Model: deepseek-v4.1-flash-free
 - 1797370740 | AVAILABLE | rafa-2 | release; claim released by rafa-2; reason: -; summary kept | Harness: unknown | Model: unknown
 - 1797370752 | CLAIMED | rafa-2 | claim; next: Mergear main con PMX-012, correr Verify/smoke/design-lint y completar capturas design-critic | Harness: antigravity | Model: gemini
+- 1797373527 | CLAIMED | rafa-2 | heartbeat; lease until 1797376227 | Harness: antigravity | Model: gemini
