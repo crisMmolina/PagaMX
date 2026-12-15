@@ -27,7 +27,7 @@
 | `--accent` | `#087B58` | the primary action and the brand moment, nothing else |
 | `--accent-ink` | `#FFFFFF` | text on the accent (contrast ≥ 4.5:1) |
 | `--ok` / `--warn` / `--bad` | `#087B58` / `#946716` / `#B0443C` | data states only |
-| `--ok-ink` / `--warn-ink` / `--bad-ink` | `#06573F` / `#6B4A0F` / `#8A2F28` | text on each state tint (≥ 4.5:1) |
+| `--ok-text` / `--warn-text` / `--bad-text` | `#06573F` / `#6B4A0F` / `#8A2F28` | text on each state tint (≥ 4.5:1) |
 | `--expired` | `#536760` | estado Expirado |
 | `--border` | `#D8E5DE` | hairlines |
 Disabled: un primario deshabilitado es un relleno gris (`--border`) con texto `--text-2`, nunca el acento con opacidad.

@@ -18,9 +18,9 @@
 
 /* Status chip: one per state, text in its own ink (≥ 4.5:1). */
 .chip { display: inline-flex; align-items: center; min-height: 32px; padding: 0 var(--sp-12); border-radius: 999px; font: 600 var(--fs-14)/1 var(--font-body); background: var(--surface); border: 1px solid var(--border); }
-.chip--pendiente { color: var(--warn-ink); border-color: var(--warn); }
-.chip--pagado { color: var(--ok-ink); border-color: var(--ok); }
-.chip--rechazado { color: var(--bad-ink); border-color: var(--bad); }
+.chip--pendiente { color: var(--warn-text); border-color: var(--warn); }
+.chip--pagado { color: var(--ok-text); border-color: var(--ok); }
+.chip--rechazado { color: var(--bad-text); border-color: var(--bad); }
 .chip--expirado { color: var(--expired); border-color: var(--expired); }
 
 /* Amount card: the monto is the biggest thing on the screen. */
@@ -31,7 +31,7 @@
 /* Numeric keypad: 3 columns, every key 64 px tall, ≥ 48 px target. */
 .keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-12); }
 .keypad button {
-  min-height: 64px; border-radius: var(--r-md); border: 1px solid var(--border); background: var(--surface);
+  min-height: 56px; border-radius: var(--r-md); border: 1px solid var(--border); background: var(--surface);
   color: var(--text); font: 700 var(--fs-28)/1 var(--font-display); cursor: pointer;
 }
 .keypad button:active { background: var(--bg); }
@@ -54,7 +54,7 @@
   .nav-bar { position: sticky; top: 0; z-index: 10; }
   .nav-bar__views { display: none; }
   .app-shell__main { width: calc(100% - 40px); padding-bottom: 96px; }
-  .keypad button { min-height: 64px; }
+  .keypad button { min-height: 56px; }
   .nav-bar.nav-bar--bottom { position: fixed; top: auto; bottom: 0; left: 0; right: 0; height: auto; align-self: auto; display: flex; justify-content: space-around; border-top: 1px solid var(--border); border-bottom: 0; padding: var(--sp-8) 0; }
   .nav-bar--bottom a { min-height: var(--hit); display: inline-flex; align-items: center; padding: 0 var(--sp-12); color: var(--text); text-decoration: none; font-weight: 600; }
 }
@@ -63,3 +63,6 @@
 .route { display: block; width: 100%; max-width: 360px; height: auto; margin: 0 auto; }
 .route path { fill: none; stroke: var(--text); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 .route__end { fill: var(--accent); }
+
+/* Route dot takes the text ink, not a literal hex. */
+.route__dot { fill: var(--text); }
