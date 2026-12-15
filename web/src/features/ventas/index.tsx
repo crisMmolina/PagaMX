@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { AmountCard, Button, PageHeader, PageLayout, StatusChip, Surface } from '../../lib/ui';
 import { estadoChip, etiquetaMetodo, etiquetaOrigen, formatMXN, type EstadoApi } from './resumen';
 
@@ -26,6 +26,11 @@ export default function Ventas() {
   const [datos, setDatos] = useState<{ resumen: Resumen; historial: Venta[] } | null>(null);
   const [error, setError] = useState(false);
   const [intento, setIntento] = useState(0);
+  const [abierto, setAbierto] = useState(false);
+  const [montoTexto, setMontoTexto] = useState('');
+  const [guardando, setGuardando] = useState(false);
+  const [errorEfectivo, setErrorEfectivo] = useState<string | null>(null);
+  const [avisoEfectivo, setAvisoEfectivo] = useState<string | null>(null);
 
   useEffect(() => {
     setError(false);
@@ -35,6 +40,36 @@ export default function Ventas() {
       .then(setDatos)
       .catch(() => setError(true));
   }, [intento]);
+
+  async function guardarEfectivo(e: FormEvent) {
+    e.preventDefault();
+    const pesos = Number(montoTexto.trim().replace(',', '.'));
+    const centavos = Math.round(pesos * 100);
+    if (!Number.isFinite(pesos) || centavos <= 0) {
+      setErrorEfectivo('Escribe un monto mayor a 0 pesos.');
+      return;
+    }
+    setGuardando(true);
+    setErrorEfectivo(null);
+    setAvisoEfectivo(null);
+    try {
+      const r = await fetch('/api/ventas/efectivo', {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ monto_centavos: centavos, client_uuid: crypto.randomUUID() }),
+      });
+      if (!r.ok) throw new Error(String(r.status));
+      setAbierto(false);
+      setMontoTexto('');
+      setAvisoEfectivo(`Venta en efectivo registrada · ${formatMXN(centavos)}`);
+      setIntento((n) => n + 1);
+    } catch {
+      setErrorEfectivo('No pudimos guardar el efectivo. Intenta de nuevo.');
+    } finally {
+      setGuardando(false);
+    }
+  }
 
   if (error) {
     return (
@@ -83,6 +118,71 @@ export default function Ventas() {
           {'  ·  '}
           CoDi {resumen.pct_codi} % · {formatMXN(resumen.codi)}
         </p>
+        {avisoEfectivo && (
+          <p role="status" style={{ margin: '12px 0 0', color: 'var(--ok-text)', fontWeight: 600 }}>
+            {avisoEfectivo}
+          </p>
+        )}
+        <div style={{ marginTop: 16 }}>
+          {!abierto ? (
+            <Button
+              type="button"
+              size="md"
+              onClick={() => {
+                setErrorEfectivo(null);
+                setAbierto(true);
+              }}
+            >
+              Registrar efectivo
+            </Button>
+          ) : (
+            <form onSubmit={guardarEfectivo} style={{ display: 'grid', gap: 12 }}>
+              <label htmlFor="monto-efectivo" style={{ fontWeight: 600, color: 'var(--text)' }}>
+                Monto recibido en efectivo (MXN)
+              </label>
+              <input
+                id="monto-efectivo"
+                type="text"
+                inputMode="decimal"
+                placeholder="40.00"
+                value={montoTexto}
+                onChange={(e) => setMontoTexto(e.target.value)}
+                style={{
+                  height: 'var(--hit)',
+                  padding: '0 var(--sp-16)',
+                  border: '1px solid var(--border)',
+                  borderRadius: 'var(--r-md)',
+                  fontSize: 'var(--fs-20)',
+                  fontVariantNumeric: 'tabular-nums',
+                  color: 'var(--text)',
+                  background: 'var(--surface)',
+                }}
+              />
+              {errorEfectivo && (
+                <p role="alert" style={{ margin: 0, color: 'var(--bad-text)' }}>
+                  {errorEfectivo}
+                </p>
+              )}
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
+                <Button type="submit" size="md" disabled={guardando}>
+                  {guardando ? 'Guardando…' : 'Guardar efectivo'}
+                </Button>
+                <Button
+                  type="button"
+                  size="md"
+                  variant="secondary"
+                  disabled={guardando}
+                  onClick={() => {
+                    setAbierto(false);
+                    setErrorEfectivo(null);
+                  }}
+                >
+                  Cancelar
+                </Button>
+              </div>
+            </form>
+          )}
+        </div>
       </Surface>
       <div style={{ height: 24 }} />
       <Surface>
