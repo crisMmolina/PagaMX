@@ -16,3 +16,13 @@ Append-only; the last section of an ID replaces its section in the backlog. Why:
 - **Verify:** `npm ci && npm run typecheck && npx vitest run server/src/health.test.ts && npm run build`
 - **Next step:** `npm init -y` con `workspaces: ["server","web"]`, luego `npm create vite@latest web -- --template react-ts` y ajustar.
 
+## PMX-012 · Componer cobros, webhooks y ventas en server/src/app.ts (repo Pg + sesión) (follow-up of PMX-001)
+
+- **Type:** follow-up
+- **Priority:** P1
+- **Depends on:** PMX-001
+- **Follow-up of:** PMX-001
+- **Paths:** server/src/app.ts, server/src/index.ts, server/src/health.test.ts
+- **Freeze-Allowed:** no
+- **Acceptance:** Componer cobros, webhooks y ventas en server/src/app.ts (repo Pg + sesión)
+- **Verify:** `npm ci && npm run typecheck && npx vitest run server/src/health.test.ts && npm run build`
