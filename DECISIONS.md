@@ -32,3 +32,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797394846 | deadline lease/PMX-009/1797393443 | REQUIRES_RECOVERY | Claim kept; read the summary and use release --expired --read-summary. No work is deleted.
 - 1797394846 | deadline lease/PMX-011/1797394022 | REQUIRES_RECOVERY | Claim kept; read the summary and use release --expired --read-summary. No work is deleted.
 - 1797400446 | PMX-009 | recorded INTEGRATED without a review by alexis | Why: PR #11 mergeado en main (commit 32c531d)
+- 1797400475 | allow | alexis | freeze exception: PMX-011 | Why: desbloquear entrega tras integrar PMX-009
