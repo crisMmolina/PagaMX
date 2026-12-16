@@ -17,11 +17,11 @@ export const PeyPaymentReceived = z
     codiQrId: z.string().min(1),
     amount: z.number().positive(), // MXN
     numRef: z.string(),
-    concept: z.string().optional(),
+    concept: z.string().nullable().optional(),
     datePaid: z.number().int(),
-    bankAccountId: z.string().optional(),
-    apiKeyId: z.string().optional(),
-    metadata: z.record(z.string(), z.unknown()).optional(),
+    bankAccountId: z.string().nullable().optional(),
+    apiKeyId: z.string().nullable().optional(),
+    metadata: z.record(z.string(), z.unknown()).nullable().optional(),
   })
   .transform((e) => ({ ...e, amount_centavos: mxnACentavos(e.amount) }));
 
