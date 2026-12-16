@@ -15,3 +15,4 @@
 - 1797363567 | CLAIMED | rafa-1 | claim; next: Correr crear-qr.ts con PEY_API_KEY real y documentar respuesta en docs/spikes/pey.md | Harness: antigravity | Model: gemini
 - 1797363672 | CLAIMED | rafa-1 | checkpoint; next: Habilitar CoDi en PEY_API_KEY en el portal de Pey y agregar PEY_WEBHOOK_SECRET para capturar HTTP 201 y webhook real | Harness: antigravity | Model: gemini
 - 1797363922 | AVAILABLE | rafa-1 | release; claim released by rafa-1; reason: -; summary kept | Harness: antigravity | Model: gemini
+- 1797389708 | CLAIMED | alexis-omar-2 | claim; next: Habilitar CoDi en PEY_API_KEY en el portal de Pey y agregar PEY_WEBHOOK_SECRET para capturar HTTP 201 y webhook real | Harness: unknown | Model: unknown

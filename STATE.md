@@ -1,15 +1,16 @@
 # STATE
 
 Phase: feature freeze; authorized fixes, rehearsal and submission only
-Updated: 1797389698
-AVAILABLE: PMX-011 PMX-003 PMX-009 
-CLAIMED: -
+Updated: 1797389708
+AVAILABLE: PMX-011 PMX-009 
+CLAIMED: PMX-003 
 BLOCKED: -
 REVIEW: -
 INTEGRATED: PMX-001 PMX-002 PMX-004 PMX-005 PMX-006 PMX-007 PMX-008 PMX-010 PMX-012 PMX-013 PMX-014 PMX-015 PMX-016 
 CANCELLED: -
 
 Claims (first 24; status --task ID shows detail):
+PMX-003 | CLAIMED | alexis-omar-2 | until 1797392408
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
