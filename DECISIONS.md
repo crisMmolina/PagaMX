@@ -26,3 +26,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797389298 | deadline freeze/event/1797387879 | FREEZE_DEMO_FIXES_ONLY | New claims only with Freeze-Allowed: yes; respect authorization.
 - 1797389618 | allow | TU_NOMBRE | freeze exception: PMX-016 | Why: Merge de Inicio con total real
 - 1797389698 | allow | TU_NOMBRE | freeze exception: PMX-003 | Why: Spike real de Pey con CoDi habilitado
+- 1797390727 | allow | TU_NOMBRE | freeze exception: PMX-009 | Why: Despliegue en Render con Postgres y cobro de prueba de 0.01

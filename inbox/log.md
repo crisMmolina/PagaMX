@@ -88,3 +88,4 @@ Append-only; use bash .uak/bin/uak msg / inbox. Format: - N | epoch | from | to 
 - 84 | 1797389416 | alexis-omar-2 | human | human | PMX-016 | Merge of PMX-016 in human queue: FREEZE: PMX-016 is not allowed after the freeze (human: uak allow PMX-016 --reason TEXT)
 - 85 | 1797389618 | TU_NOMBRE | all | info | - | Freeze exception by TU_NOMBRE: PMX-016 (claim and merge allowed). Why: Merge de Inicio con total real
 - 86 | 1797389698 | TU_NOMBRE | all | info | - | Freeze exception by TU_NOMBRE: PMX-003 (claim and merge allowed). Why: Spike real de Pey con CoDi habilitado
+- 87 | 1797390727 | TU_NOMBRE | all | info | - | Freeze exception by TU_NOMBRE: PMX-009 (claim and merge allowed). Why: Despliegue en Render con Postgres y cobro de prueba de 0.01
