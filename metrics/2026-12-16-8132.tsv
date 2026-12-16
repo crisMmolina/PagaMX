@@ -1,0 +1,14 @@
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+1797377197	followup	PMX-005	0	-	4111	rafa-2	other
+1797377220	status	PMX-016	0	-	2424	rafa-2	other
+1797377228	claim	PMX-016	0	-	4891	rafa-2	other
+1797377230	inbox	-	0	-	1911	rafa-2	other
+1797377230	status	PMX-016	0	-	472	rafa-2	other
+1797377281	status	PMX-016	0	-	2969	rafa-2	antigravity
+1797377286	red	PMX-016	0	-	7822	rafa-2	antigravity
+1797377600	done	PMX-016	0	-	9271	rafa-2	antigravity
+1797377602	board	-	0	-	1933	rafa-2	other
+1797377719	msg	-	0	-	5001	rafa-2	other
+1797377723	away	-	0	-	4588	rafa-2	other
+1797377729	away	-	0	-	5596	rafa-1	other
+1797377731	board	-	0	-	1629	rafa-2	other
