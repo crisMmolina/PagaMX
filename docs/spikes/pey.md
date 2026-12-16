@@ -59,3 +59,11 @@ Fuentes: https://docs.pey.mx/openapi.json y https://docs.pey.mx/docs/webhooks/ (
 - `spikes/pey/crear-qr.ts`: crea el QR de $0.01 y guarda la respuesta sin secretos (redacta cualquier campo con `key|secret|token|authorization`).
 - `spikes/pey/verificar-webhook.ts`: verifica un payload real con `standardwebhooks` y prueba que uno alterado falla.
 - `spikes/pey/package.json`: dependencia `standardwebhooks` y scripts `crear-qr` / `verificar-webhook`.
+
+## Resultado de la prueba real (15 dic 2026)
+
+- **Pago:** QR CoDi de $0.01 (`codiQrId` 35af397c69), pagado desde BBVA (Pago QR CoDi, $1.00 en la prueba previa; clave de rastreo registrada en el comprobante).
+- **Webhook recibido:** Pey lo entregó a `https://pagamx.onrender.com/api/webhooks/pey` y la respuesta fue **200**. Payload con los campos de la documentación más `bankAccountId: null` y `metadata` (`clabe`, `bankCode`, `trackingKey`, `externalMetadata.cobroId`).
+- **Hallazgo:** `bankAccountId: null` no pasaba la validación (`z.string().optional()`). El handler descartaba el evento y respondía 200, así que el cobro quedó `PENDIENTE`. Corregido en PR #12 (`fix/webhook-null-fields`): el esquema acepta `null` en los campos opcionales, con prueba de regresión.
+- **Después del fix:** dos ventas CoDi registradas en PagaMX el mismo día (monto $0.01 y $0.10), con el total del día correcto.
+- **Pendiente:** guardar el payload con sus cabeceras reales en `fixtures/webhook-real.json` y correr `verificar-webhook` contra él. Los cuerpos de Webhook Logs que tenemos están re-serializados, así que no son los bytes exactos que firma Pey.
