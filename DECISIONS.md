@@ -23,3 +23,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797375702 | PMX-014 | follow-up of PMX-006 by alexis-omar-3: PeyError conserva error.type y error.message de Pey | Why: same Paths, no scope change
 - 1797375712 | PMX-015 | follow-up of PMX-007 by alexis-omar-4: PMX-007 follow-up: pantalla Pagado real (monto del cobro, voz, Nuevo cobro) + nit es_adicional tras reintento | Why: same Paths, no scope change
 - 1797377193 | PMX-016 | follow-up of PMX-005 by rafa-2: Inicio muestra total real del dia desde /api/ventas?dia=hoy | Why: same Paths, no scope change
+- 1797389298 | deadline freeze/event/1797387879 | FREEZE_DEMO_FIXES_ONLY | New claims only with Freeze-Allowed: yes; respect authorization.
