@@ -1,0 +1,25 @@
+{
+  "capturedAt": "2026-12-16T03:06:19.869Z",
+  "note": "Respuesta real de POST /codi/qr en producción (api.pey.mx). Sin credenciales.",
+  "request": {
+    "method": "POST",
+    "url": "https://api.pey.mx/codi/qr",
+    "body": {
+      "amount": 1,
+      "concept": "Spike PMX-003 prueba",
+      "expiration": 600,
+      "numRef": "1",
+      "generateImage": false
+    }
+  },
+  "response": {
+    "status": 403,
+    "headers": {
+      "content-type": "application/json",
+      "date": "Wed, 16 Dec 2026 03:06:20 GMT"
+    },
+    "body": {
+      "message": "Forbidden"
+    }
+  }
+}
