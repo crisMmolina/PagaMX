@@ -1,6 +1,6 @@
 # Deploy en producción · PagaMX (`PMX-009`)
 
-Estado: **Listo para desplegar por el humano** (pendiente crear Postgres/Render, registrar webhook en Pey y correr el cobro real de `$1.00`).
+Estado: **Listo para desplegar por el humano** (pendiente crear Postgres/Render, registrar webhook en Pey y correr el cobro real de `$0.01`).
 
 ## Checklist
 
@@ -10,7 +10,7 @@ Estado: **Listo para desplegar por el humano** (pendiente crear Postgres/Render,
 - [ ] **Paso 2:** Servicio desplegado en Render con URL HTTPS pública (`https://<tu-servicio>.onrender.com`).
 - [ ] **Paso 3:** Webhook `https://<tu-servicio>.onrender.com/api/webhooks/pey` registrado en Pey y `PEY_WEBHOOK_SECRET` guardado en Render.
 - [ ] **Paso 4:** `LIVE_URL=https://<tu-servicio>.onrender.com bash scripts/e2e-live.sh` en verde (`E2E_LIVE_PASS`).
-- [ ] **Paso 5:** Cobro real de `$1.00` MXN completado con voz (`transactionId` anotado abajo) y `Live-URL:` actualizado en `.uak/PROJECT.md`.
+- [ ] **Paso 5:** Cobro real de `$0.01` MXN completado con voz (`transactionId` anotado abajo) y `Live-URL:` actualizado en `.uak/PROJECT.md`.
 
 ---
 
@@ -80,12 +80,12 @@ Debe imprimir `E2E_LIVE_PASS https://<tu-servicio>.onrender.com` y salir con có
 
 ---
 
-## Paso 5 — Cobro real de `$1.00` MXN y actualización final
+## Paso 5 — Cobro real de `$0.01` MXN y actualización final
 
 1. Abre `https://<tu-servicio>.onrender.com/app/login` y entra con la cuenta demo («Entrar con cuenta demo» o teléfono `5500000000` / PIN `1234`).
-2. Toca **Cobrar**, ingresa **`1`** (`$1.00` MXN) y toca **Generar QR** (ese toque desbloquea el audio del navegador).
+2. Toca **Cobrar**, ingresa **`0.01`** (`$0.01` MXN) y toca **Generar QR** (ese toque desbloquea el audio del navegador).
 3. Paga el QR desde una app bancaria compatible con CoDi.
-4. Confirma que la pantalla cambia automáticamente a **«¡Pago recibido!»** y reproduce la voz `es-MX`: *«Has recibido un pago de 1 pesos. La operación fue exitosa.»*
+4. Confirma que la pantalla cambia automáticamente a **«¡Pago recibido!»** y reproduce la voz `es-MX`: *«Has recibido un pago de 0 pesos con 1 centavos. La operación fue exitosa.»*
 5. Anota la evidencia real en la tabla de abajo y actualiza `Live-URL: https://<tu-servicio>.onrender.com` en `.uak/PROJECT.md` mediante un commit/PR propio.
 
 ### Evidencia del cobro real en producción
