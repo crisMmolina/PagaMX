@@ -1,16 +1,15 @@
 # STATE
 
 Phase: feature freeze; authorized fixes, rehearsal and submission only
-Updated: 1797389649
+Updated: 1797389662
 AVAILABLE: PMX-011 PMX-003 PMX-009 
 CLAIMED: -
 BLOCKED: -
-REVIEW: PMX-016 
-INTEGRATED: PMX-001 PMX-002 PMX-004 PMX-005 PMX-006 PMX-007 PMX-008 PMX-010 PMX-012 PMX-013 PMX-014 PMX-015 
+REVIEW: -
+INTEGRATED: PMX-001 PMX-002 PMX-004 PMX-005 PMX-006 PMX-007 PMX-008 PMX-010 PMX-012 PMX-013 PMX-014 PMX-015 PMX-016 
 CANCELLED: -
 
 Claims (first 24; status --task ID shows detail):
-PMX-016 | REVIEW | rafa-2 | until 1797391991
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
