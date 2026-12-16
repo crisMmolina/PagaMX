@@ -44,3 +44,23 @@ describe('PeyHttpClient (fetch real a Pey, clave solo en el servidor)', () => {
     }
   });
 });
+
+describe('errores de Pey con detalle', () => {
+  it('pey_error_keeps_type_and_message', async () => {
+    const pey = createPeyHttpClient({
+      apiKey: 'x',
+      fetch: async () =>
+        new Response(
+          JSON.stringify({ error: { message: 'API key does not have CoDi enabled', type: 'INVALID_STATE', requestId: 'r1' } }),
+          { status: 400, headers: { 'content-type': 'application/json' } },
+        ),
+    });
+    const err = await pey
+      .crearQr({ amount_centavos: 100, concept: 'c', numRef: '1', expiration: 600 })
+      .then(() => null, (e: unknown) => e);
+    expect(err).toBeInstanceOf(PeyError);
+    expect((err as PeyError).status).toBe(400);
+    expect((err as PeyError).tipo).toBe('INVALID_STATE');
+    expect((err as PeyError).message).toContain('API key does not have CoDi enabled');
+  });
+});
