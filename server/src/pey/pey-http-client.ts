@@ -32,7 +32,12 @@ export function createPeyHttpClient(opts: { apiKey: string; fetch?: typeof fetch
       } catch {
         throw new PeyError(503, 'No se pudo conectar con Pey');
       }
-      if (!res.ok) throw new PeyError(res.status, `Pey respondió ${res.status}`);
+      if (!res.ok) {
+        // Pey manda { error: { message, type, requestId } }; se conserva para diagnosticar (p. ej. INVALID_STATE).
+        const cuerpo = (await res.json().catch(() => null)) as { error?: { message?: string; type?: string } } | null;
+        const msg = cuerpo?.error?.message ?? `Pey respondió ${res.status}`;
+        throw new PeyError(res.status, msg, cuerpo?.error?.type);
+      }
       const json = PeyQrCreateResponse.parse(await res.json());
       return { id: json.id, qrString: json.qrString, qrImage: json.qrImage ?? null };
     },
