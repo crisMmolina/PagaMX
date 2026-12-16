@@ -89,3 +89,4 @@ Append-only; use bash .uak/bin/uak msg / inbox. Format: - N | epoch | from | to 
 - 85 | 1797389618 | TU_NOMBRE | all | info | - | Freeze exception by TU_NOMBRE: PMX-016 (claim and merge allowed). Why: Merge de Inicio con total real
 - 86 | 1797389698 | TU_NOMBRE | all | info | - | Freeze exception by TU_NOMBRE: PMX-003 (claim and merge allowed). Why: Spike real de Pey con CoDi habilitado
 - 87 | 1797390727 | TU_NOMBRE | all | info | - | Freeze exception by TU_NOMBRE: PMX-009 (claim and merge allowed). Why: Despliegue en Render con Postgres y cobro de prueba de 0.01
+- 88 | 1797391279 | cris | task:PMX-011 | info | PMX-011 | PMX-011 amended by cris: Paths docs/submission/, README.md · Verify `test $(wc -w < docs/submission/descripcion.md) -le 500 && test $(wc -w < docs/submission/instrucciones.md) -le 1000 && test -s docs/submission/declaracion.md`. uak status --task PMX-011; the merge gate checks the new Paths.

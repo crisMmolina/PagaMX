@@ -26,3 +26,15 @@ Append-only; the last section of an ID replaces its section in the backlog. Why:
 - **Freeze-Allowed:** no
 - **Acceptance:** Componer cobros, webhooks y ventas en server/src/app.ts (repo Pg + sesión)
 - **Verify:** `npm ci && npm run typecheck && npx vitest run server/src/health.test.ts && npm run build`
+## PMX-011 · Entrega: video ≤ 3 min, descripción, instrucciones y declaración
+
+- **Type:** demo
+- **Priority:** P0
+- **Estimate:** 45 min
+- **Rubric / Spec:** C1–C5 · reglas §10
+- **Depends on:** None
+- **Paths:** docs/submission/, README.md
+- **Freeze-Allowed:** yes
+- **Acceptance:** `docs/submission/descripcion.md` ≤ 500 palabras que dice explícitamente cómo usa el API de pey (crear QR + webhook firmado), `docs/submission/instrucciones.md` ≤ 1000 palabras con la URL pública (pendiente de PMX-009 hasta que exista) y las credenciales de prueba de la cuenta demo, `docs/submission/declaracion.md`: componentes previos y de terceros (librerías npm, kit UPIIXIA) o «ninguno» donde aplique, `docs/submission/guion-video.md` con el guion de IDEA §4; el humano graba el video con un cobro real y pega el link, `README.md` explica qué es PagaMX y cómo correrlo; checklist del Portal con los 7 elementos obligatorios
+- **Test-First:** no (documentos de entrega)
+- **Verify:** `test $(wc -w < docs/submission/descripcion.md) -le 500 && test $(wc -w < docs/submission/instrucciones.md) -le 1000 && test -s docs/submission/declaracion.md`

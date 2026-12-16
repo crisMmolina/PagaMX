@@ -27,3 +27,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797389618 | allow | TU_NOMBRE | freeze exception: PMX-016 | Why: Merge de Inicio con total real
 - 1797389698 | allow | TU_NOMBRE | freeze exception: PMX-003 | Why: Spike real de Pey con CoDi habilitado
 - 1797390727 | allow | TU_NOMBRE | freeze exception: PMX-009 | Why: Despliegue en Render con Postgres y cobro de prueba de 0.01
+- 1797391279 | plan --amend | cris/cris | amended: PMX-011 | Why: scope or criteria fixed before review
