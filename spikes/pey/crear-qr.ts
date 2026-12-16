@@ -36,7 +36,7 @@ async function main(): Promise<void> {
 
   // Pey espera montos en MXN (no centavos). $1.00 = 1.
   const body = {
-    amount: 1,
+    amount: 0.01,
     concept: "Spike PMX-003 prueba",
     expiration: 600,
     numRef: "1",

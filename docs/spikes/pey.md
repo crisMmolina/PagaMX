@@ -1,10 +1,10 @@
 # Spike PMX-003 · Pey: cobro CoDi real y firma del webhook
 
-Estado: **QR real creado en producción (`HTTP 201`, `id=35aa38d277`, $1.00, `expiration` 600). Pendiente: pagar el QR, copiar el webhook real y `PEY_WEBHOOK_SECRET`.** Nada se simuló.
+Estado: **QR real creado en producción (`HTTP 201`, `id=355128e846`, $0.01, `expiration` 600). Pendiente: pagar el QR, copiar el webhook real y `PEY_WEBHOOK_SECRET`.** Nada se simuló.
 
 ## Resultado 2026-12-16 (crear-qr en producción)
 
-- Respuesta `201` guardada sin secretos en `spikes/pey/fixtures/crear-qr-201.json`. Trae `id` (IDC `35aa38d277`) y `qrString`.
+- Respuesta `201` guardada sin secretos en `spikes/pey/fixtures/crear-qr-201.json`. Trae `id` (IDC `355128e846`), `qrString` y `amount` 0.01. La prueba se hace con $0.01, por decisión del equipo; el QR de $1.00 anterior ya no está en el fixture.
 - Intentos previos: `400 INVALID_STATE` («API key does not have CoDi enabled») y después `403 Forbidden` con la key nueva, antes de copiar el `.env` al worktree. Los fixtures están en `spikes/pey/fixtures/crear-qr-400.json` y `crear-qr-403.json`.
 - Falta por verificar: el pago real del QR, el payload de «Webhook Logs», `PEY_WEBHOOK_SECRET` y la cuenta que recibe el dinero.
 
@@ -34,7 +34,7 @@ Estado: **QR real creado en producción (`HTTP 201`, `id=35aa38d277`, $1.00, `ex
 - Para desbloquear:
   1. Habilitar CoDi en la `PEY_API_KEY` (y vincular cuenta CoDi o cuenta de prueba en Pey) + agregar `PEY_WEBHOOK_SECRET` (`whsec_…`) en `.env`.
   2. Correr `npm --prefix spikes/pey run crear-qr` para obtener el QR real (`HTTP 201`) en `spikes/pey/fixtures/`.
-  3. Pagar el QR de $1.00, guardar el webhook real en `spikes/pey/fixtures/webhook-real.json` y correr `npm --prefix spikes/pey run verificar-webhook -- fixtures/webhook-real.json`.
+  3. Pagar el QR de $0.01, guardar el webhook real en `spikes/pey/fixtures/webhook-real.json` y correr `npm --prefix spikes/pey run verificar-webhook -- fixtures/webhook-real.json`.
 
 ## Lo que ya se sabe de la documentación pública (no verificado en producción)
 
@@ -44,18 +44,18 @@ Fuentes: https://docs.pey.mx/openapi.json y https://docs.pey.mx/docs/webhooks/ (
 - **Webhook `codi.qr.payment_received` (ejemplo de la doc):** campos `amount`, `apiKeyId`, `codiQrId`, `concept`, `datePaid` (epoch en segundos), `numRef`, `transactionId`, `type`. Llega como `POST` al endpoint configurado.
 - **Firma:** la doc indica cabecera `webhook-signature: v1,…` y verificación con Standard Webhooks. Standard Webhooks define además `webhook-id` y `webhook-timestamp`. Los nombres exactos de la entrega real se confirman con el primer payload copiado de «Webhook Logs».
 - **Tolerancia de tiempo:** la librería `standardwebhooks` usa 300 s por defecto. Pendiente confirmar que Pey usa ese valor.
-- **Cuenta que recibe el dinero:** sin `bankAccountId`, el pago va a la cuenta de pago vinculada a la API key. La doc menciona una cuenta de pruebas de Pey mientras se activa la propia. Pendiente confirmar con un pago real de $1.00 a cuál cae.
+- **Cuenta que recibe el dinero:** sin `bankAccountId`, el pago va a la cuenta de pago vinculada a la API key. La doc menciona una cuenta de pruebas de Pey mientras se activa la propia. Pendiente confirmar con un pago real de $0.01 a cuál cae.
 - **Tiempo de llegada del webhook:** pendiente de medir con el pago real.
 
 ## Pendiente de la prueba real
 
 1. `crear-qr.ts` → `fixtures/crear-qr-200.json` (sin llave ni cabeceras de autenticación).
-2. Pagar el QR de $1.00 con una cuenta real; copiar el payload y las cabeceras desde «Webhook Logs» a `spikes/pey/fixtures/webhook-real.json` (`{ headers, rawBody }`, cuerpo exacto).
+2. Pagar el QR de $0.01 con una cuenta real; copiar el payload y las cabeceras desde «Webhook Logs» a `spikes/pey/fixtures/webhook-real.json` (`{ headers, rawBody }`, cuerpo exacto).
 3. `verificar-webhook.ts` debe dar OK al payload real y rechazar el payload alterado.
 4. Anotar: nombres exactos de cabeceras, tolerancia, tiempo de llegada, cuenta destino.
 
 ## Archivos
 
-- `spikes/pey/crear-qr.ts`: crea el QR de $1.00 y guarda la respuesta sin secretos (redacta cualquier campo con `key|secret|token|authorization`).
+- `spikes/pey/crear-qr.ts`: crea el QR de $0.01 y guarda la respuesta sin secretos (redacta cualquier campo con `key|secret|token|authorization`).
 - `spikes/pey/verificar-webhook.ts`: verifica un payload real con `standardwebhooks` y prueba que uno alterado falla.
 - `spikes/pey/package.json`: dependencia `standardwebhooks` y scripts `crear-qr` / `verificar-webhook`.
