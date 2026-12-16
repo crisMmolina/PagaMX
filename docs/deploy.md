@@ -90,7 +90,7 @@ Debe imprimir `E2E_LIVE_PASS https://<tu-servicio>.onrender.com` y salir con có
 
 ### Evidencia del cobro real en producción
 
-Cuenta que recibe el pago: cuenta de prueba de Pey, CLABE `012180015826225713` (se activa al instante; lo que se paga no se devuelve). [To validate: confirmar con los organizadores que se puede usar en el demo, como indica IDEA §5.]
+Cuenta que recibe el pago: cuenta de prueba de Pey, CLABE `012180015826225713` (se activa al instante; lo que se paga no se devuelve). Confirmado por el equipo: se puede usar en el demo.
 
 
 | Campo | Valor |
