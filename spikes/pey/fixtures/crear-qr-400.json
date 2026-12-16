@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-15T19:39:53.009Z",
+  "capturedAt": "2026-12-16T03:03:29.253Z",
   "note": "Respuesta real de POST /codi/qr en producción (api.pey.mx). Sin credenciales.",
   "request": {
     "method": "POST",
@@ -16,13 +16,13 @@
     "status": 400,
     "headers": {
       "content-type": "application/json",
-      "date": "Tue, 15 Dec 2026 19:39:53 GMT"
+      "date": "Wed, 16 Dec 2026 03:03:29 GMT"
     },
     "body": {
       "error": {
         "message": "API key does not have CoDi enabled",
         "type": "INVALID_STATE",
-        "requestId": "IcSdfhQNIAMESRw="
+        "requestId": "IdTcVgZwoAMESyQ="
       }
     }
   }

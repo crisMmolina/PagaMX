@@ -1,6 +1,12 @@
 # Spike PMX-003 · Pey: cobro CoDi real y firma del webhook
 
-Estado: **BLOCKED parcial — `POST https://api.pey.mx/codi/qr` ejecutado contra producción; llave sin CoDi habilitado (`HTTP 400 INVALID_STATE`) y `PEY_WEBHOOK_SECRET` pendiente.** Nada se simuló.
+Estado: **QR real creado en producción (`HTTP 201`, `id=35aa38d277`, $1.00, `expiration` 600). Pendiente: pagar el QR, copiar el webhook real y `PEY_WEBHOOK_SECRET`.** Nada se simuló.
+
+## Resultado 2026-12-16 (crear-qr en producción)
+
+- Respuesta `201` guardada sin secretos en `spikes/pey/fixtures/crear-qr-201.json`. Trae `id` (IDC `35aa38d277`) y `qrString`.
+- Intentos previos: `400 INVALID_STATE` («API key does not have CoDi enabled») y después `403 Forbidden` con la key nueva, antes de copiar el `.env` al worktree. Los fixtures están en `spikes/pey/fixtures/crear-qr-400.json` y `crear-qr-403.json`.
+- Falta por verificar: el pago real del QR, el payload de «Webhook Logs», `PEY_WEBHOOK_SECRET` y la cuenta que recibe el dinero.
 
 ## Prueba real ejecutada en producción (2026-12-15T19:39:53Z)
 
