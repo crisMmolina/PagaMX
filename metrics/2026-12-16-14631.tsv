@@ -6,6 +6,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1797376353	status	PMX-014	0	-	2000	alexis-omar-3	claude-code
 1797376355	inbox	-	0	-	2000	alexis-omar-3	claude-code
 1797376359	inbox	-	0	-	5000	alexis-omar-3	claude-code
@@ -90,3 +91,4 @@
 1797390746	inbox	-	0	-	13000	alexis-omar-1	claude-code
 1797394846	status	PMX-009	0	-	6000	-	claude-code
 1797394852	status	PMX-003	0	-	2000	-	claude-code
+1797398410	hook-digest	-	0	-	1000	-	claude-code
